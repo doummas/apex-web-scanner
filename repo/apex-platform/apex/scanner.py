@@ -33,7 +33,7 @@ PROFILES = {
     "recon": ["dns", "http", "tls", "ports"],
     "web": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "appmap"],
     "wordpress": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "wordpress", "appmap"],
-    "full": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "nuclei", "appmap"],
+    "full": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "nuclei", "appmap", "vpi"],
     "source": ["source", "artifacts"],
     "research": ["research"],
     "nuclei": ["http", "nuclei"],
@@ -47,8 +47,12 @@ PROFILES = {
     # profile and remains bounded by the same scope/request controls.
     "quick": ["dns", "http", "tls", "crawl", "browser", "web_checks", "appmap"],
     "standard": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "appmap"],
-    "deep": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "appmap"],
-    "comprehensive": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "appmap"],
+    "deep": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "appmap", "vpi"],
+    "comprehensive": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "appmap", "vpi"],
+    # VPI profile: run human-approved Vulnerability Pattern Intelligence rules
+    # against safe observation bundles supplied in options.vpi_cases (CLI) or
+    # already present in ScanContext.shared. No network requests by VPI rules.
+    "vpi": ["vpi"],
 }
 ACTIVE_RUNNING: dict[str, Orchestrator] = {}
 ACTIVE_CLIENTS: dict[str, ScopedClient] = {}
@@ -367,6 +371,11 @@ async def m_nuclei(ctx: ScanContext) -> None:
     await nuclei_adapter.run(ctx)
 
 
+async def m_vpi(ctx: ScanContext) -> None:
+    from .vpi.scanner import run as run_vpi
+    await run_vpi(ctx)
+
+
 MODULES: dict[str, Module] = {
     "dns": Module("dns", m_dns),
     "http": Module("http", m_http),
@@ -387,6 +396,7 @@ MODULES: dict[str, Module] = {
     "artifacts": Module("artifacts", m_artifacts, optional_deps=["services", "source"]),
     "nuclei": Module("nuclei", m_nuclei, optional_deps=["http"]),
     "edge_research": Module("edge_research", m_edge_research),
+    "vpi": Module("vpi", m_vpi, optional_deps=["api_authz", "appmap"]),
 }
 
 

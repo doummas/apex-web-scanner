@@ -417,6 +417,8 @@ def create_app(engine: Engine | None = None) -> FastAPI:
 
     from .sac_routes import register as _register_sac
     _register_sac(app, eng, dep)
+    from ..vpi.routes import register as _register_vpi
+    _register_vpi(app, eng, dep)
 
     @app.get("/api/modules", dependencies=dep)
     def module_catalog() -> dict:
@@ -443,6 +445,7 @@ def create_app(engine: Engine | None = None) -> FastAPI:
             "artifacts": ("offline configuration review", "Read-only review of explicitly supplied cloud, container, Kubernetes, mobile, IAM and related configuration artifacts.", ["Not a live cloud or network scanner.", "Tests without an artifact mapping are skipped."]),
             "nuclei": ("optional live web", "Adapter for an explicitly configured Nuclei installation.", ["Reports unavailable when the external dependency is absent."]),
             "edge_research": ("lab-only active research", "Isolated loopback-only edge-case and business-logic experiments.", ["Cannot be pointed at a production system."]),
+            "vpi": ("offline pattern intelligence", "Active human-approved VPI rules evaluated against safe observation bundles supplied by the scan or by authorization observations.", ["VPI rules make no network requests.", "A rule match is a potential issue until analyst review."]),
         }
         modules = []
         for name, mod in MODULES.items():

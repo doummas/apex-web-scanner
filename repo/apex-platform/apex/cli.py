@@ -18,6 +18,8 @@ app.add_typer(intel_app, name="intel")
 app.add_typer(lab_app, name="lab")
 source_app = typer.Typer(help="Source intelligence projects, snapshots and re-analysis")
 app.add_typer(source_app, name="source")
+vpi_app = typer.Typer(help="Vulnerability Pattern Intelligence: sources, normalization, rule proposals and review")
+app.add_typer(vpi_app, name="vpi")
 console = Console()
 
 
@@ -657,6 +659,179 @@ def nuclei_run(target: str, custom: List[Path] = typer.Option([], help="Custom t
 def nuclei_install():
     """Print how to install nuclei and fetch templates (APEX does not download binaries itself)."""
     print("Run: bash scripts/install_nuclei.sh   (downloads the official release and clones projectdiscovery/nuclei-templates)")
+
+
+def _vpi_engine(db: Optional[str]):
+    from .db import make_engine, migrate
+    eng = make_engine(db) if db else make_engine()
+    migrate(eng)
+    return eng
+
+
+@vpi_app.command("sources")
+def vpi_sources(tenant: str = "default", db: Optional[str] = None) -> None:
+    """List configured VPI public-intelligence sources and their terms metadata."""
+    from .vpi import store
+    rows = store.list_sources(_vpi_engine(db), tenant)
+    t = Table("id", "kind", "enabled", "official", "last ingest", "attribution")
+    for s in rows:
+        t.add_row(s["id"], s["kind"], "yes" if s["enabled"] else "no", "yes" if s["official_api"] else "no",
+                  str(int(s["last_ingested_at"])) if s.get("last_ingested_at") else "never", s.get("attribution") or "-")
+    console.print(t)
+
+
+@vpi_app.command("configure")
+def vpi_configure(source_id: str, config: str = typer.Option("", "--config", help="JSON object merged into the source config, for example package or feed lists"),
+                  enable: bool = typer.Option(False, "--enable"), disable: bool = typer.Option(False, "--disable"),
+                  tenant: str = "default", db: Optional[str] = None) -> None:
+    """Configure a source from the CLI. Arbitrary URLs are never accepted through the API."""
+    from .vpi import store
+    eng = _vpi_engine(db)
+    src = store.get_source(eng, source_id, tenant)
+    if not src:
+        console.print(f"[red]Unknown VPI source {source_id!r}[/red]"); raise typer.Exit(2)
+    if config:
+        try:
+            patch = json.loads(config)
+            if not isinstance(patch, dict):
+                raise ValueError("config must be a JSON object")
+        except ValueError as e:
+            console.print(f"[red]Invalid config: {e}[/red]"); raise typer.Exit(2)
+        src["config"] = {**(src.get("config") or {}), **patch}
+    if enable:
+        src["enabled"] = True
+    if disable:
+        src["enabled"] = False
+    saved = store.save_source(eng, src, tenant)
+    console.print(f"Saved {saved['id']} enabled={saved['enabled']} config keys={sorted((saved.get('config') or {}).keys())}")
+
+
+@vpi_app.command("ingest")
+def vpi_ingest(source_id: str, limit: int = typer.Option(50, help="Maximum number of source records"), since: Optional[str] = None,
+               tenant: str = "default", offline: bool = False, db: Optional[str] = None) -> None:
+    """Fetch public records, store them as reported and normalize them into root-cause patterns."""
+    from .vpi import pipeline
+    from .vpi.connectors import ConnectorContext, ConnectorError, ConnectorUnavailable
+    eng = _vpi_engine(db)
+    try:
+        res = pipeline.ingest_source(eng, source_id, tenant, limit=limit, since=since, ctx=ConnectorContext(offline=offline), actor="cli-operator")
+    except (ConnectorUnavailable, ConnectorError, pipeline.PipelineError) as e:
+        console.print(f"[red]{e}[/red]"); raise typer.Exit(2)
+    console.print_json(data=res)
+
+
+@vpi_app.command("normalize")
+def vpi_normalize(tenant: str = "default", db: Optional[str] = None) -> None:
+    """Normalize discovered records that have not yet been processed."""
+    from .vpi import pipeline
+    console.print(f"normalized {pipeline.normalize_pending(_vpi_engine(db), tenant, actor='cli-operator')} record(s)")
+
+
+@vpi_app.command("analyze")
+def vpi_analyze(tenant: str = "default", validate: bool = True, submit: bool = True, db: Optional[str] = None) -> None:
+    """Find coverage gaps, generate deterministic rule proposals and validate embedded fixtures. Never publishes."""
+    from .vpi import pipeline
+    try:
+        console.print_json(data=pipeline.analyze(_vpi_engine(db), tenant, actor="cli-operator", validate=validate, submit=submit))
+    except pipeline.PipelineError as e:
+        console.print(f"[red]{e}[/red]"); raise typer.Exit(2)
+
+
+@vpi_app.command("proposals")
+def vpi_proposals(tenant: str = "default", db: Optional[str] = None) -> None:
+    """List rule proposals. Only a human review can approve and publish a rule."""
+    from .vpi import store
+    rows = store.list_proposals(_vpi_engine(db), tenant)
+    t = Table("proposal", "rule", "status", "test", "TPR/FPR")
+    for p in rows:
+        lt = p.get("latest_test") or {}
+        t.add_row(p["id"], p["rule_id"], p["status"], str(lt.get("status", "-")), f"{lt.get('tpr', '-')}/{lt.get('fpr', '-')}")
+    console.print(t)
+
+
+@vpi_app.command("validate")
+def vpi_validate(proposal_id: str, tenant: str = "default", db: Optional[str] = None) -> None:
+    """Run embedded positive/negative regression fixtures for a proposal."""
+    from .vpi import pipeline
+    from .vpi.rules import RuleValidationError
+    try:
+        console.print_json(data=pipeline.validate_proposal(_vpi_engine(db), tenant, proposal_id, actor="cli-operator"))
+    except (pipeline.PipelineError, RuleValidationError) as e:
+        console.print(f"[red]{e}[/red]"); raise typer.Exit(2)
+
+
+@vpi_app.command("submit")
+def vpi_submit(proposal_id: str, tenant: str = "default", db: Optional[str] = None) -> None:
+    """Submit a validated proposal for human review."""
+    from .vpi import pipeline
+    try:
+        console.print_json(data=pipeline.submit_for_review(_vpi_engine(db), tenant, proposal_id, actor="cli-operator"))
+    except pipeline.PipelineError as e:
+        console.print(f"[red]{e}[/red]"); raise typer.Exit(2)
+
+
+@vpi_app.command("review")
+def vpi_review(proposal_id: str, decision: str = typer.Option(..., help="approve|reject|request_changes"),
+               reviewer: str = typer.Option(..., help="Human reviewer name (automated names are refused)"),
+               note: str = typer.Option(..., help="Review note"), tenant: str = "default", db: Optional[str] = None) -> None:
+    """Record a human decision. Approval publishes a new immutable rule version."""
+    from .vpi import pipeline
+    try:
+        console.print_json(data=pipeline.review_proposal(_vpi_engine(db), tenant, proposal_id, decision=decision, reviewer=reviewer, note=note))
+    except pipeline.PipelineError as e:
+        console.print(f"[red]{e}[/red]"); raise typer.Exit(2)
+
+
+@vpi_app.command("tests")
+def vpi_tests(proposal_id: Optional[str] = None, tenant: str = "default", db: Optional[str] = None) -> None:
+    """Show recorded regression test measurements."""
+    from .vpi import store
+    rows = store.list_rule_tests(_vpi_engine(db), tenant, proposal_id=proposal_id)
+    t = Table("test", "rule", "status", "TPR", "FPR", "FNR", "latency ms", "evidence")
+    for r in rows:
+        t.add_row(r["id"], r["rule_id"], r["status"], str(r["tpr"]), str(r["fpr"]), str(r["fnr"]), str(r["detection_latency_ms"]), str(r["evidence_completeness"]))
+    console.print(t)
+
+
+@vpi_app.command("run")
+def vpi_run(cases_file: Path = typer.Argument(..., help="JSON list of safe observation bundles or {\"cases\": [...]}"),
+            scan_id: Optional[str] = None, tenant: str = "default", db: Optional[str] = None) -> None:
+    """Run active approved VPI rules against supplied safe observation bundles. No network I/O."""
+    from .vpi import pipeline
+    try:
+        doc = json.loads(cases_file.read_text())
+        cases = doc.get("cases", []) if isinstance(doc, dict) else doc
+        res = pipeline.run_active_rules(_vpi_engine(db), tenant, cases, scan_id=scan_id, target=str(cases_file))
+    except (OSError, ValueError, pipeline.PipelineError) as e:
+        console.print(f"[red]{e}[/red]"); raise typer.Exit(2)
+    console.print(f"cases={res['cases_total']} evaluations={res['evaluations']} matches={len(res['matches'])} rules={res['rules_active']} duration_ms={res['duration_ms']}")
+    for m in res["matches"]:
+        console.print(f"- {m['rule']['rule_id']} {m['rule']['name']}: {m['reason']}")
+
+
+@vpi_app.command("priority")
+def vpi_priority(scan_id: Optional[str] = None, tenant: str = "default", db: Optional[str] = None) -> None:
+    """Rank stored intelligence with the transparent prioritization engine."""
+    from . import store as scan_store
+    from .vpi import pipeline
+    eng = _vpi_engine(db)
+    products = []
+    if scan_id:
+        scan = scan_store.load_scan(eng, scan_id)
+        if not scan:
+            console.print(f"[red]Unknown scan {scan_id}[/red]"); raise typer.Exit(2)
+        products = [t["product"] for t in (scan.get("state") or {}).get("tech", []) if isinstance(t, dict) and t.get("product")]
+    t = Table("score", "kind", "sev", "CVE", "class", "title")
+    for r in pipeline.prioritized(eng, tenant, scanned_products=products):
+        t.add_row(str(r["priority_score"]), r["evidence_label"], str(r["severity"]), str(r.get("cve_id") or "-"), str(r.get("vulnerability_class") or "-"), str(r["title"])[:70])
+    console.print(t)
+
+
+@vpi_app.command("monitor")
+def vpi_monitor(tenant: str = "default", db: Optional[str] = None) -> None:
+    """Show rule test and execution effectiveness from persisted records."""
+    from .vpi import pipeline
+    console.print_json(data=pipeline.monitor(_vpi_engine(db), tenant))
 
 
 from . import cli_config as _cli_config  # noqa: E402
