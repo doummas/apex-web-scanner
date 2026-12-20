@@ -1,0 +1,9 @@
+id: apex-bad-foreign
+info:
+  name: should be rejected (foreign URL)
+  severity: info
+  tags: tech
+http:
+  - method: GET
+    path:
+      - "http://example.com/"

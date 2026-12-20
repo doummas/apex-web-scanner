@@ -1,0 +1,17 @@
+{
+ "schema": "apex-wp-diagnostic/1",
+ "core": {
+  "version": "6.5"
+ },
+ "php": {
+  "version": "8.2.1"
+ },
+ "plugins": [],
+ "themes": [],
+ "config": {},
+ "app_credentials": {
+  "available": true,
+  "site_https": true,
+  "total": 0
+ }
+}

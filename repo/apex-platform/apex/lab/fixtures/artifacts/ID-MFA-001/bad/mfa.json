@@ -1,0 +1,25 @@
+{
+ "mfa": {
+  "excludedGroups": [
+   "Contractors"
+  ],
+  "breakGlassAccounts": [
+   {
+    "name": "bg1",
+    "monitored": false
+   }
+  ]
+ },
+ "federation": [
+  {
+   "domain": "a.example.net",
+   "signingAlgorithm": "rsa-sha1",
+   "signedRequests": false,
+   "endpoint": "http://idp.example.net/sso"
+  }
+ ],
+ "legacyProtocols": {
+  "imap": true,
+  "smtp_auth": false
+ }
+}

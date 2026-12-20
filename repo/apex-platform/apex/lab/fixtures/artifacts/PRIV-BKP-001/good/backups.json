@@ -1,0 +1,12 @@
+{
+ "max_retention_days": 90,
+ "backups": [
+  {
+   "name": "db",
+   "encrypted": true,
+   "retention_days": 30,
+   "public": false,
+   "deletion_policy": "expire"
+  }
+ ]
+}

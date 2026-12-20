@@ -1,0 +1,31 @@
+{
+ "storageAccounts": [
+  {
+   "name": "st1",
+   "allowBlobPublicAccess": false,
+   "supportsHttpsTrafficOnly": true,
+   "minimumTlsVersion": "TLS1_2"
+  }
+ ],
+ "networkSecurityGroups": [
+  {
+   "name": "nsg",
+   "securityRules": [
+    {
+     "name": "web",
+     "direction": "Inbound",
+     "access": "Allow",
+     "sourceAddressPrefix": "*",
+     "destinationPortRange": "443"
+    }
+   ]
+  }
+ ],
+ "keyVaults": [
+  {
+   "name": "kv1",
+   "enablePurgeProtection": true,
+   "enableSoftDelete": true
+  }
+ ]
+}

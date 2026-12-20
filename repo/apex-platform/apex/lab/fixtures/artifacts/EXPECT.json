@@ -1,0 +1,257 @@
+{
+ "expect": {
+  "OS-LNX-001": [
+   "ssh-root-login",
+   "ssh-empty-passwords",
+   "ssh-protocol-1",
+   "pw-hash-weak",
+   "sysctl-aslr",
+   "file-perm-shadow"
+  ],
+  "OS-WIN-001": [
+   "win-pw-length",
+   "win-lockout",
+   "win-uac",
+   "win-smb1",
+   "win-firewall"
+  ],
+  "OS-MAC-001": [
+   "mac-sip",
+   "mac-filevault",
+   "mac-gatekeeper"
+  ],
+  "OS-PATCH-001": [
+   "os-eol",
+   "pkg-APEX-PKG-1"
+  ],
+  "ID-AD-001": [
+   "ad-no-preauth",
+   "ad-pwd-notreq",
+   "ad-unconstrained",
+   "ad-priv-spn",
+   "ad-krbtgt-age",
+   "ad-lockout"
+  ],
+  "ID-ENTRA-001": [
+   "entra-no-admin-mfa",
+   "entra-legacy-auth",
+   "entra-secret-expired",
+   "entra-redirect"
+  ],
+  "ID-KRB-001": [
+   "krb-weak-crypto",
+   "krb-des",
+   "krb-rc4",
+   "krb-ticket-life"
+  ],
+  "ID-MFA-001": [
+   "mfa-exclusions",
+   "mfa-breakglass",
+   "fed-sha1",
+   "fed-unsigned",
+   "fed-http",
+   "legacy-protocols"
+  ],
+  "DB-PG-001": [
+   "pg-listen-all",
+   "pg-ssl-off",
+   "pg-md5",
+   "pg-trust-remote"
+  ],
+  "DB-MYSQL-001": [
+   "mysql-bind-all",
+   "mysql-skip-grant",
+   "mysql-local-infile"
+  ],
+  "DB-MONGO-001": [
+   "mongo-bind-all",
+   "mongo-auth-off"
+  ],
+  "DB-REDIS-001": [
+   "redis-protected-off",
+   "redis-bind-all",
+   "redis-no-requirepass"
+  ],
+  "DB-ES-001": [
+   "es-security-off",
+   "es-bind-all"
+  ],
+  "DB-MSORA-001": [
+   "mssql-xp-cmdshell",
+   "mssql-sa-enabled",
+   "mssql-mixed-mode",
+   "ora-admin-restrictions"
+  ],
+  "NET-FW-001": [
+   "fw-default-accept",
+   "fw-admin-open"
+  ],
+  "CNT-PROV-001": [
+   "img-mutable-tag",
+   "img-registry",
+   "img-no-digest"
+  ],
+  "CNT-RBAC-001": [
+   "rbac-admin-broad",
+   "rbac-wildcard-all",
+   "rbac-secrets-read",
+   "rbac-escalation-verbs"
+  ],
+  "CNT-NETPOL-001": [
+   "netpol-no-default-deny"
+  ],
+  "CLOUD-AWS-001": [
+   "aws-sg-admin",
+   "aws-s3-pab",
+   "aws-root-mfa",
+   "aws-ebs-unencrypted"
+  ],
+  "CLOUD-AZ-001": [
+   "az-blob-public",
+   "az-nsg-admin",
+   "az-kv-purge"
+  ],
+  "CLOUD-GCP-001": [
+   "gcp-fw-admin",
+   "gcp-bucket-public",
+   "gcp-sa-key-old",
+   "gcp-primitive-role"
+  ],
+  "PRIV-LOG-001": [
+   "log-email",
+   "log-card",
+   "log-national-id",
+   "log-token",
+   "log-password"
+  ],
+  "PRIV-BKP-001": [
+   "bkp-unencrypted",
+   "bkp-retention",
+   "bkp-public",
+   "bkp-world-readable"
+  ],
+  "IOT-WIFI-001": [
+   "wifi-wpa1",
+   "wifi-tkip",
+   "wifi-short-psk",
+   "wifi-wps"
+  ],
+  "IOT-FW-001": [
+   "fw-empty-pw",
+   "fw-md5crypt",
+   "fw-uid0",
+   "fw-telnetd"
+  ],
+  "ICS-NET-001": [
+   "ot-proto-modbus",
+   "ot-write"
+  ],
+  "ICS-PLC-001": [
+   "plc-default-cred",
+   "plc-remote-prog",
+   "plc-no-auth",
+   "plc-no-fw-sig"
+  ],
+  "WP-ROLE-001": [
+   "wp-role-cap",
+   "wp-default-role"
+  ],
+  "WP-APPPW-001": [
+   "wp-apppw-http"
+  ],
+  "WP-MS-002": [
+   "ms-super-admins",
+   "ms-open-registration",
+   "ms-upload-plugins"
+  ],
+  "WP-WOO-002": [
+   "woo-route-no-perm",
+   "woo-nopriv-ajax",
+   "woo-order-idor"
+  ],
+  "WP-AGENT-001": [
+   "agent-APEX-WP-1",
+   "agent-php-eol",
+   "agent-debug-display",
+   "agent-file-edit"
+  ],
+  "MOB-APK-001": [
+   "apk-debuggable",
+   "apk-allow-backup",
+   "apk-cleartext",
+   "apk-exported",
+   "apk-min-sdk"
+  ],
+  "MOB-IPA-001": [
+   "ipa-ats-off",
+   "ipa-get-task-allow",
+   "ipa-file-sharing",
+   "ipa-url-scheme"
+  ],
+  "MOB-WEBVIEW-001": [
+   "webview-js-interface",
+   "webview-universal-file",
+   "webview-ssl-proceed",
+   "webview-intent-url",
+   "deeplink-unverified"
+  ],
+  "MOB-STORE-001": [
+   "store-world",
+   "store-prefs-secret",
+   "store-log-secret",
+   "store-external",
+   "store-allow-backup"
+  ],
+  "DESK-ELEC-001": [
+   "elec-node-integration",
+   "elec-no-context-isolation",
+   "elec-no-websecurity",
+   "elec-open-external",
+   "elec-http-load"
+  ],
+  "DESK-UPD-001": [
+   "upd-http-feed",
+   "upd-no-verify",
+   "upd-sparkle-nokey"
+  ],
+  "DESK-IPC-001": [
+   "ipc-expose-raw",
+   "ipc-open-channel",
+   "ipc-handler-sink"
+  ],
+  "AI-PI-001": [
+   "pi-system-interp"
+  ],
+  "AI-AGENT-001": [
+   "agent-hi-no-approval",
+   "agent-wildcard-scope",
+   "agent-no-sandbox",
+   "agent-open-network",
+   "agent-shared-creds"
+  ],
+  "AI-RAG-001": [
+   "rag-no-filter",
+   "rag-isolation-off"
+  ],
+  "AI-OUT-001": [
+   "out-sink"
+  ],
+  "BC-REENT-001": [
+   "sol-reentrancy",
+   "sol-tx-origin",
+   "sol-unchecked-call",
+   "sol-old-arith"
+  ],
+  "BC-UPG-001": [
+   "upg-open-initialize",
+   "upg-open-authorize",
+   "upg-constructor",
+   "upg-no-gap"
+  ]
+ },
+ "good_allowed": {
+  "ICS-NET-001": [
+   "ot-proto-modbus"
+  ]
+ }
+}

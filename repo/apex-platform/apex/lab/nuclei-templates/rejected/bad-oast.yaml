@@ -1,0 +1,9 @@
+id: apex-bad-oast
+info:
+  name: should be rejected (OAST)
+  severity: high
+  tags: ssrf
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/?u=http://{{interactsh-url}}"

@@ -1,0 +1,8 @@
+{
+ "admin": {
+  "password": "admin"
+ },
+ "remoteProgramming": true,
+ "authentication": false,
+ "firmwareSignatureCheck": false
+}

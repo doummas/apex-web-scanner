@@ -1,0 +1,13 @@
+{
+  "_notice": "SYNTHETIC advisories for APEX lab validation only. IDs, versions and ranges are fictional and do not describe real software. Do not redistribute as vulnerability intelligence.",
+  "advisories": [
+    {"id": "APEXLAB-WPCORE-0001", "source": "apex-lab", "component_type": "core", "component": "wordpress",
+     "title": "Synthetic core issue (lab fixture)", "ranges": [{"introduced": "6.0", "fixed": "6.0.3"}], "fixed_in": "6.0.3",
+     "cves": [], "cwe": ["CWE-79"], "cvss": 6.1, "severity": "medium", "published": "2026-01-01", "verified": true, "references": ["https://example.invalid/apexlab/wpcore-0001"]},
+    {"id": "APEXLAB-PLG-0001", "source": "apex-lab", "component_type": "plugin", "component": "apex-demo-gallery",
+     "title": "Synthetic unauthenticated action in APEX Demo Gallery (lab fixture)", "ranges": [{"introduced": "0", "fixed": "1.4.0"}], "fixed_in": "1.4.0",
+     "cves": [], "cwe": ["CWE-862"], "cvss": 8.1, "severity": "high", "published": "2026-02-01", "verified": true, "references": ["https://example.invalid/apexlab/plg-0001"]},
+    {"id": "APEXLAB-PLG-0002", "source": "apex-lab", "component_type": "plugin", "component": "lab-open-range",
+     "title": "Synthetic advisory without a known fix (lab fixture)", "ranges": [{"introduced": "1.0"}], "cves": [], "cwe": [], "severity": "medium", "references": []}
+  ]
+}

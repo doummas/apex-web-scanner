@@ -1,0 +1,5 @@
+FROM python:latest
+ENV API_TOKEN=abcd1234efgh5678
+ADD https://example.invalid/tool.tar.gz /tmp/
+RUN curl -sSL https://example.invalid/install.sh | sh
+CMD ["python", "app.py"]

@@ -1,0 +1,47 @@
+{
+ "exported": "2026-06-01",
+ "SecurityGroups": [
+  {
+   "GroupId": "sg-1",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 443,
+     "ToPort": 443,
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Buckets": [
+  {
+   "Name": "b1",
+   "PublicAccessBlock": {
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+   },
+   "Encryption": {
+    "Rule": "AES256"
+   }
+  }
+ ],
+ "CredentialReport": [
+  {
+   "user": "<root_account>",
+   "mfa_active": "true",
+   "access_key_1_active": "false"
+  }
+ ],
+ "Volumes": [
+  {
+   "VolumeId": "vol-1",
+   "Encrypted": true
+  }
+ ]
+}

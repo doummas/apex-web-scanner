@@ -1,0 +1,22 @@
+{
+ "schema": "apex-wp-diagnostic/1",
+ "core": {
+  "version": "6.5"
+ },
+ "php": {
+  "version": "8.2.1"
+ },
+ "plugins": [],
+ "themes": [],
+ "config": {},
+ "roles": [
+  {
+   "slug": "subscriber",
+   "caps": [
+    "read"
+   ]
+  }
+ ],
+ "users_can_register": true,
+ "default_role": "subscriber"
+}

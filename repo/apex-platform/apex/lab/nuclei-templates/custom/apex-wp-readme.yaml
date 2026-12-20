@@ -1,0 +1,20 @@
+id: apex-lab-wp-readme
+info:
+  name: APEX lab - WordPress readme.html present
+  author: apex
+  severity: info
+  description: Detects a reachable WordPress readme.html (version disclosure risk).
+  tags: tech,wordpress,apex
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/readme.html"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - "WordPress"

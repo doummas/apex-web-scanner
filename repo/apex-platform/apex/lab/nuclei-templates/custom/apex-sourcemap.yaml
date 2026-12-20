@@ -1,0 +1,20 @@
+id: apex-lab-js-sourcemap
+info:
+  name: APEX lab - public JavaScript source map
+  author: apex
+  severity: low
+  description: Detects a reachable source map file by its JSON signature. Content is not extracted.
+  tags: exposure,config,apex
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/app.js.map"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - '"version"'

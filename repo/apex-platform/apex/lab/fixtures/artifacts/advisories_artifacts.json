@@ -1,0 +1,30 @@
+{
+ "advisories": [
+  {
+   "id": "APEX-PKG-1",
+   "component_type": "package",
+   "component": "libfoo1",
+   "title": "Synthetic advisory for tests",
+   "severity": "high",
+   "ranges": [
+    {
+     "introduced": "0",
+     "fixed": "1.1.0"
+    }
+   ]
+  },
+  {
+   "id": "APEX-WP-1",
+   "component_type": "plugin",
+   "component": "vuln-plugin",
+   "title": "Synthetic plugin advisory for tests",
+   "severity": "high",
+   "ranges": [
+    {
+     "introduced": "0",
+     "fixed": "1.5.0"
+    }
+   ]
+  }
+ ]
+}

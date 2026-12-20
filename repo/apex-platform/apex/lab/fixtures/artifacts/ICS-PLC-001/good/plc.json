@@ -1,0 +1,8 @@
+{
+ "admin": {
+  "password": "Zx9-long-unique-value"
+ },
+ "remoteProgramming": false,
+ "authentication": true,
+ "firmwareSignatureCheck": true
+}

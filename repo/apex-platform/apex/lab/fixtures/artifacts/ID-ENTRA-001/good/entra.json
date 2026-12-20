@@ -1,0 +1,56 @@
+{
+ "exported": "2026-06-01",
+ "securityDefaultsEnabled": false,
+ "conditionalAccessPolicies": [
+  {
+   "displayName": "mfa",
+   "state": "enabled",
+   "grantControls": {
+    "builtInControls": [
+     "mfa"
+    ]
+   },
+   "conditions": {
+    "users": {
+     "includeUsers": [
+      "All"
+     ]
+    },
+    "clientAppTypes": [
+     "browser"
+    ]
+   }
+  },
+  {
+   "displayName": "legacy",
+   "state": "enabled",
+   "grantControls": {
+    "builtInControls": [
+     "block"
+    ]
+   },
+   "conditions": {
+    "clientAppTypes": [
+     "exchangeActiveSync",
+     "other"
+    ]
+   }
+  }
+ ],
+ "appRegistrations": [
+  {
+   "displayName": "App",
+   "passwordCredentials": [
+    {
+     "startDateTime": "2026-01-01",
+     "endDateTime": "2026-12-31"
+    }
+   ],
+   "web": {
+    "redirectUris": [
+     "https://app.example.net/cb"
+    ]
+   }
+  }
+ ]
+}

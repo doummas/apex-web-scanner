@@ -1,0 +1,20 @@
+{
+ "tools": [
+  {
+   "name": "shell",
+   "capabilities": [
+    "exec"
+   ],
+   "scopes": [
+    "*"
+   ],
+   "sandbox": false,
+   "credentials": "shared"
+  },
+  {
+   "name": "fetch",
+   "allow_network": true,
+   "credentials": "shared"
+  }
+ ]
+}

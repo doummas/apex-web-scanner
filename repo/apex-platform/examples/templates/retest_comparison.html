@@ -1,0 +1,1574 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APEX Retest and historical comparison report 96144ef03603</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#17202a;--muted:#5c6b7a;--line:#dbe2ea;--accent:#174ea6;--crit:#b3261e;--high:#c2410c;--med:#a16207;--low:#2563eb;--info:#4b5563}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}code{background:#edf2f7;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}a{color:var(--accent)}
+.cover{background:linear-gradient(135deg,#0b1f3a,#174ea6);color:#fff;padding:48px 6vw 36px}.cover h1{margin:0 0 8px;font-size:34px}.cover p{margin:5px 0;color:#dbe7ff}.cover code{background:#ffffff22;color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 4vw 60px}section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px #00000008}h2{margin:0 0 14px;font-size:23px}h3{margin:6px 0}h4{margin:0 0 8px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.notice{border-left:5px solid var(--accent)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.card{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fbfcfe}.card span{display:block;color:var(--muted);font-size:12px}.card strong{font-size:25px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{background:#f0f4f9;position:sticky;top:0}
+.finding{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--info);border-radius:10px;padding:16px 18px;margin:14px 0}.finding.confirmed{border-left-color:var(--crit)}.finding.potential{border-left-color:#c77700}.finding.informational{border-left-color:#4a6fa5}.finding.research_candidate,.finding.research_validated{border-left-color:#6d28d9}
+.badge{display:inline-block;background:#e8eef6;color:#1f2937;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin:1px}.badge.critical{background:#fde2df;color:#8a1c14}.badge.high{background:#ffedd5;color:#9a3412}.badge.medium{background:#fef3c7;color:#854d0e}.badge.low{background:#dbeafe;color:#1e40af}.badge.info{background:#e5e7eb;color:#374151}.badge.prov{background:#f3e8ff;color:#5b21b6}
+.meta,.muted{color:var(--muted);font-size:12.5px}.observation{font-size:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}dl{display:grid;grid-template-columns:150px 1fr;gap:3px 10px;margin:6px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:650;color:var(--accent)}ul,ol{padding-left:22px}.evidence li{margin:8px 0}.detail{background:#f8fafc;border:1px solid var(--line);padding:8px;border-radius:6px;white-space:pre-wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}input,select{font:inherit;padding:8px 10px;border:1px solid #b9c5d2;border-radius:7px;background:#fff}input{flex:1;min-width:220px}
+.empty{padding:16px;background:#fff8e6;border:1px solid #e8c46a;border-radius:8px}.mapwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}.scrollbox{max-height:420px;overflow:auto}.mapwrap svg{max-width:none;width:auto;height:auto}.limitations{background:#fff8e6;padding:8px 10px;border-radius:6px}
+@media print{.mapwrap{overflow:visible}.mapwrap svg{max-width:100%;width:100%}.scrollbox{max-height:none;overflow:visible}body{background:#fff}.cover{background:#fff;color:#000;border-bottom:2px solid #000}.cover p{color:#333}section,.finding{box-shadow:none;break-inside:avoid}.toolbar{display:none}details>summary{list-style:none}details{display:block}}
+
+</style></head><body>
+<header class="cover"><h1>APEX Retest and historical comparison Report</h1>
+<p>Target <code>http://127.0.0.1:37471</code> · profile web · status completed</p>
+<p>Scan <code>96144ef03603</code> · scan tool 0.11.0 · generated 2026-12-19T23:51:57Z</p></header>
+<main class="wrap">
+<section class="notice"><p><b>This report lists observations from the tests that were actually executed (see coverage). Absence of findings does not mean the target is secure. POTENTIAL findings require manual review.</b></p></section>
+
+<section id='summary'><h2>Assessment summary</h2><div class='cards'><div class='card'><span>Confirmed</span><strong>12</strong></div><div class='card'><span>Potential</span><strong>6</strong></div><div class='card'><span>Informational</span><strong>1</strong></div><div class='card'><span>Research_Candidate</span><strong>0</strong></div><div class='card'><span>Research_Validated</span><strong>0</strong></div></div><div class='cards'><div class='card sev-critical'><span>Critical</span><strong>0</strong></div><div class='card sev-high'><span>High</span><strong>4</strong></div><div class='card sev-medium'><span>Medium</span><strong>5</strong></div><div class='card sev-low'><span>Low</span><strong>7</strong></div><div class='card sev-info'><span>Info</span><strong>3</strong></div></div><p>Included in this template: <b>19</b> of 19 findings. Report quality: <b>passed</b> (0 errors, 0 warnings).</p><p class='muted'>Methodology: Discovery provenance is built only from persisted scan records. Incomplete provenance is reported explicitly rather than filled with assumptions. Complete provenance: 19; incomplete: 0.</p></section>
+<section id='narrative'><h2>Evidence-based assessment narrative</h2><p class='muted'>Deterministic and derived from persisted scan records. Inferences require human review and do not change finding state.</p><ul>{narrative_items or '<li>No narrative statements recorded.</li>'}</ul></section>
+
+
+<section id="findings"><h2>Findings</h2><div class="toolbar"><input id="search" type="search" placeholder="Search findings, rules, assets, CVE…" aria-label="Search findings"><select id="state-filter" aria-label="Filter by state"><option value="">All states</option><option>CONFIRMED</option><option>POTENTIAL</option><option>INFORMATIONAL</option><option>RESEARCH_CANDIDATE</option><option>RESEARCH_VALIDATED</option></select><select id="severity-filter" aria-label="Filter by severity"><option value="">All severities</option><option>critical</option><option>high</option><option>medium</option><option>low</option><option>info</option></select></div><div id="finding-list">
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="high" data-search="apx-8da8a9affc web-cors-001 arbitrary origin reflected with credentials http://127.0.0.1:37471 / [] [&#x27;cwe-942&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev high'>high</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Arbitrary origin reflected with credentials</h3><p class="meta"><code>APX-8DA8A9AFFC</code> · rule <code>WEB-CORS-001</code> · <code>http://127.0.0.1:37471</code> · /</p></header>
+  <p class="observation">2/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Send two distinct unrelated Origin values; flag reflection with Access-Control-Allow-Credentials: true</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: two independent observations agree. Independent evidence items: 2.</dd>
+      <dt>Conditions</dt><dd>Send two distinct unrelated Origin values; flag reflection with Access-Control-Allow-Credentials: true</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>2</dd>
+      <dt>Independent corroboration</dt><dd>2 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Requires reflection of two different arbitrary origins plus credentials=true; wildcard without credentials is informational only</dd>
+      <dt>Known limitations</dt><dd>Not recorded</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>two independent observations agree</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: two independent observations agree</li></ul><p class="muted">CONFIRMED: verification criteria met: two independent observations agree. Independent evidence items: 2.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Send two distinct unrelated Origin values; flag reflection with Access-Control-Allow-Credentials: true. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>2/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Not recorded</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>high</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Use a strict origin allowlist; never reflect arbitrary origins with credentials</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>two independent observations agree</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (2)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> Origin https://apex-probe-a.invalid reflected with credentials<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 379c4cefc3d2730629b41105258d490e88109b28ffbc2bb7e93d14548f99b374</span><p class='detail'>ACAO: https://apex-probe-a.invalid
+ACAC: true</p></li><li><b>http_exchange</b> Origin https://apex-probe-b.invalid reflected with credentials<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 7d1912d82c9aba5100149daf4ade205b8af3c1e255a1c43fd0310792359c0d3f</span><p class='detail'>ACAO: https://apex-probe-b.invalid
+ACAC: true</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-CORS-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>2/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>2 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: two independent observations agree. Independent evidence items: 2. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="high" data-search="apx-cec62bd5db web-expose-001 sensitive path exposed: /.git/head http://127.0.0.1:37471 /.git/head [] [&#x27;cwe-538&#x27;, &#x27;cwe-200&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev high'>high</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Sensitive path exposed: /.git/HEAD</h3><p class="meta"><code>APX-CEC62BD5DB</code> · rule <code>WEB-EXPOSE-001</code> · <code>http://127.0.0.1:37471</code> · /.git/HEAD</p></header>
+  <p class="observation">/.git/HEAD responds 200 with non-error content type text/plain</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/.git/HEAD</dd>
+      <dt>HTTP method</dt><dd>HEAD</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>HEAD (metadata only) for a short fixed list; compare with random-path soft-404 baseline; content-type and length sanity</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/.git/HEAD</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: two independent observations agree. Independent evidence items: 2.</dd>
+      <dt>Conditions</dt><dd>HEAD (metadata only) for a short fixed list; compare with random-path soft-404 baseline; content-type and length sanity</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>2</dd>
+      <dt>Independent corroboration</dt><dd>2 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Soft-404 baseline; HTML responses for non-HTML artefacts are rejected</dd>
+      <dt>Known limitations</dt><dd>Existence is established from metadata, not content; verify manually</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>two independent observations agree</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: two independent observations agree</li></ul><p class="muted">CONFIRMED: verification criteria met: two independent observations agree. Independent evidence items: 2.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/.git/HEAD</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/.git/HEAD</dd><dt>HTTP method</dt><dd>HEAD</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>HEAD (metadata only) for a short fixed list; compare with random-path soft-404 baseline; content-type and length sanity. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>/.git/HEAD responds 200 with non-error content type text/plain</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Existence is established from metadata, not content; verify manually</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> A response or resource exposes information beyond the intended audience.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>high</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Remove the file from the web root and block via server config</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>two independent observations agree</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (2)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> HEAD /.git/HEAD -&gt; 200 (text/plain, length 21)<br><code>http://127.0.0.1:37471/.git/HEAD</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 2b5b0ea15263afd7cb9c5e42e1b287d8b937c7f31963571f13a31e6b5e27a452</span><p class='detail'>HTTP 200
+content-type: text/plain</p></li><li><b>http_exchange</b> 1-byte range request -&gt; 200<br><code>http://127.0.0.1:37471/.git/HEAD</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 757ab2c3f162c2a8a068a18e88be28bb39281e1cbfea66e8e58d69e6b7766421</span><p class='detail'>HTTP 200 length-limited probe; body not retained</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-EXPOSE-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>/.git/HEAD responds 200 with non-error content type text/plain <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>2 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: two independent observations agree. Independent evidence items: 2. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Existence is established from metadata, not content; verify manually</p>
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="medium" data-search="apx-4b16eba640 web-cookie-001 cookie &#x27;sessionid&#x27;: missing httponly, missing samesite http://127.0.0.1:37471 sessionid [] [&#x27;cwe-614&#x27;, &#x27;cwe-1004&#x27;, &#x27;cwe-1275&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev medium'>medium</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Cookie &#x27;sessionid&#x27;: missing HttpOnly, missing SameSite</h3><p class="meta"><code>APX-4B16EBA640</code> · rule <code>WEB-COOKIE-001</code> · <code>http://127.0.0.1:37471</code> · sessionid</p></header>
+  <p class="observation">Set-Cookie for sessionid missing HttpOnly, missing SameSite</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Parse Set-Cookie for Secure (https), HttpOnly, SameSite</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Parse Set-Cookie for Secure (https), HttpOnly, SameSite</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HttpOnly only flagged for cookies whose name suggests a session/auth token</dd>
+      <dt>Known limitations</dt><dd>Judging whether a cookie is a session cookie is name-heuristic</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>sessionid</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>sessionid</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Parse Set-Cookie for Secure (https), HttpOnly, SameSite. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Set-Cookie for sessionid missing HttpOnly, missing SameSite</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Judging whether a cookie is a session cookie is name-heuristic</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>medium</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Set Secure; HttpOnly; SameSite=Lax/Strict on session cookies</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> Set-Cookie header<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 d1d5c12f713a5ab5bcff08ab5bd029fc105ffb68b6c5131b8115ecdd952321c4</span><p class='detail'>sessionid=lab123; Path=/</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-COOKIE-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Set-Cookie for sessionid missing HttpOnly, missing SameSite <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Judging whether a cookie is a session cookie is name-heuristic</p>
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="medium" data-search="apx-201a54fbaf web-redir-001 open redirect via &#x27;url&#x27; http://127.0.0.1:37471 /redir?url [] [&#x27;cwe-601&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev medium'>medium</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Open redirect via &#x27;url&#x27;</h3><p class="meta"><code>APX-201A54FBAF</code> · rule <code>WEB-REDIR-001</code> · <code>http://127.0.0.1:37471</code> · /redir?url</p></header>
+  <p class="observation">Server redirects to an arbitrary external URL supplied in the parameter</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/redir?url</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Supply a reserved .invalid URL in redirect-style parameters; flag Location echo (redirect is not followed)</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:47Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:47Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/redir?url=https%3A%2F%2Fapex-redirect-canary.invalid%2F</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Supply a reserved .invalid URL in redirect-style parameters; flag Location echo (redirect is not followed)</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Must be a 3xx with exact Location match</dd>
+      <dt>Known limitations</dt><dd>Not recorded</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/redir?url</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/redir?url</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Supply a reserved .invalid URL in redirect-style parameters; flag Location echo (redirect is not followed). Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Server redirects to an arbitrary external URL supplied in the parameter</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Not recorded</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>medium</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Allowlist redirect targets</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> HTTP 302 Location echoes canary<br><code>http://127.0.0.1:37471/redir?url=https%3A%2F%2Fapex-redirect-canary.invalid%2F</code><br><span class='muted'>Collected 2026-12-19T23:51:47Z · SHA-256 55330d724799a870190fa1ece02f47d7041611bd4a9de1afe858b3313a11b81f</span><p class='detail'>Location: https://apex-redirect-canary.invalid/</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-REDIR-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:47Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Server redirects to an arbitrary external URL supplied in the parameter <span class='muted'>2026-12-19T23:51:47Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:47Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="low" data-search="apx-c317b05b23 api-doc-001 openapi specification publicly accessible http://127.0.0.1:37471 /openapi.json [] [&#x27;cwe-200&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence high</span></div>
+  <h3>OpenAPI specification publicly accessible</h3><p class="meta"><code>APX-C317B05B23</code> · rule <code>API-DOC-001</code> · <code>http://127.0.0.1:37471</code> · /openapi.json</p></header>
+  <p class="observation">4 operations documented; 3 declare no security requirement</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/openapi.json</dd>
+      <dt>HTTP method</dt><dd>GET</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>api</dd><dt>Method</dt><dd>Fetch well-known OpenAPI/Swagger paths and parse</dd>
+      <dt>Mode</dt><dd>READ_ONLY</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/openapi.json</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Fetch well-known OpenAPI/Swagger paths and parse</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>A document must parse as OpenAPI/Swagger JSON or YAML with a paths object; HTML soft-404 pages do not qualify.</dd>
+      <dt>Known limitations</dt><dd>Not recorded</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/openapi.json</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/openapi.json</dd><dt>HTTP method</dt><dd>GET</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Fetch well-known OpenAPI/Swagger paths and parse. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>4 operations documented; 3 declare no security requirement</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Not recorded</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> A response or resource exposes information beyond the intended audience.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Restrict docs to authenticated users if the API is not public</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> GET /openapi.json returned a valid OpenAPI document<br><code>http://127.0.0.1:37471/openapi.json</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 9f75afc928a277c822003041ca9be16f8e7e1282b5b50ee8944a378604bd2122</span></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule API-DOC-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>4 operations documented; 3 declare no security requirement <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="low" data-search="apx-5b6823c3a4 api-gql-001 graphql introspection enabled http://127.0.0.1:37471 /graphql [] [&#x27;cwe-200&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence high</span></div>
+  <h3>GraphQL introspection enabled</h3><p class="meta"><code>APX-5B6823C3A4</code> · rule <code>API-GQL-001</code> · <code>http://127.0.0.1:37471</code> · /graphql</p></header>
+  <p class="observation">Introspection query succeeded without authentication</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/graphql</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>api</dd><dt>Method</dt><dd>POST minimal __typename and introspection query to discovered /graphql</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/graphql</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>POST minimal __typename and introspection query to discovered /graphql</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Requires a GraphQL-shaped data.__schema answer to a fixed introspection query; error pages do not qualify.</dd>
+      <dt>Known limitations</dt><dd>Not recorded</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/graphql</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/graphql</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>POST minimal __typename and introspection query to discovered /graphql. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Introspection query succeeded without authentication</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Not recorded</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> A response or resource exposes information beyond the intended audience.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Disable introspection in production</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> __schema query returned schema data<br><code>http://127.0.0.1:37471/graphql</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 ba7cf2e03eea0242ecb1e90ace0505d0d6e91869705da385ef43e2c4482d299b</span></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule API-GQL-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Introspection query succeeded without authentication <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="low" data-search="apx-51f18ef0a9 web-hdr-001 missing clickjacking protection http://127.0.0.1:37471 clickjacking protection [] [&#x27;cwe-693&#x27;, &#x27;cwe-1021&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Missing Clickjacking protection</h3><p class="meta"><code>APX-51F18EF0A9</code> · rule <code>WEB-HDR-001</code> · <code>http://127.0.0.1:37471</code> · Clickjacking protection</p></header>
+  <p class="observation">Neither X-Frame-Options nor CSP frame-ancestors present</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>OPTIONS</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HSTS only expected over HTTPS; frame-ancestors counts as clickjacking protection</dd>
+      <dt>Known limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>Clickjacking protection</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>Clickjacking protection</dd><dt>HTTP method</dt><dd>OPTIONS</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Neither X-Frame-Options nor CSP frame-ancestors present</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Add the missing headers at the application or reverse proxy</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> Neither X-Frame-Options nor CSP frame-ancestors present<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 b4bb50cc8d53d1f5582976b92417e8e27adacd2ec743209aa90952a917075647</span><p class='detail'>HTTP 200 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:44 GMT
+content-type: text/html; charset=utf-8
+content-length: 641
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-HDR-001 reported status &#x27;executed&#x27; with 4 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Neither X-Frame-Options nor CSP frame-ancestors present <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Headers set only on some routes may be missed</p>
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="low" data-search="apx-33f140db32 web-hdr-001 missing content-security-policy http://127.0.0.1:37471 content-security-policy [] [&#x27;cwe-693&#x27;, &#x27;cwe-1021&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Missing Content-Security-Policy</h3><p class="meta"><code>APX-33F140DB32</code> · rule <code>WEB-HDR-001</code> · <code>http://127.0.0.1:37471</code> · Content-Security-Policy</p></header>
+  <p class="observation">No Content-Security-Policy header</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HSTS only expected over HTTPS; frame-ancestors counts as clickjacking protection</dd>
+      <dt>Known limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>Content-Security-Policy</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>Content-Security-Policy</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>No Content-Security-Policy header</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Add the missing headers at the application or reverse proxy</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> No Content-Security-Policy header<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 8f6f01a10573414fbf24d8603706606aa9e2938b7b27a6ab7ed14336bd8387b5</span><p class='detail'>HTTP 200 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:44 GMT
+content-type: text/html; charset=utf-8
+content-length: 641
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-HDR-001 reported status &#x27;executed&#x27; with 4 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>No Content-Security-Policy header <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Headers set only on some routes may be missed</p>
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="low" data-search="apx-30c1fa3ad2 web-hdr-001 missing x-content-type-options http://127.0.0.1:37471 x-content-type-options [] [&#x27;cwe-693&#x27;, &#x27;cwe-1021&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Missing X-Content-Type-Options</h3><p class="meta"><code>APX-30C1FA3AD2</code> · rule <code>WEB-HDR-001</code> · <code>http://127.0.0.1:37471</code> · X-Content-Type-Options</p></header>
+  <p class="observation">X-Content-Type-Options: nosniff is missing</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>OPTIONS</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HSTS only expected over HTTPS; frame-ancestors counts as clickjacking protection</dd>
+      <dt>Known limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>X-Content-Type-Options</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>X-Content-Type-Options</dd><dt>HTTP method</dt><dd>OPTIONS</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>X-Content-Type-Options: nosniff is missing</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Add the missing headers at the application or reverse proxy</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> X-Content-Type-Options: nosniff is missing<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 d6e93db080bf2c505910005bd5772a340a75f737b365e0af41e08b98833615bf</span><p class='detail'>HTTP 200 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:44 GMT
+content-type: text/html; charset=utf-8
+content-length: 641
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-HDR-001 reported status &#x27;executed&#x27; with 4 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>X-Content-Type-Options: nosniff is missing <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Headers set only on some routes may be missed</p>
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="low" data-search="apx-bd0d73a69a web-js-003 source map publicly accessible http://127.0.0.1:37471 /app.js.map [] [&#x27;cwe-540&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Source map publicly accessible</h3><p class="meta"><code>APX-BD0D73A69A</code> · rule <code>WEB-JS-003</code> · <code>http://127.0.0.1:37471</code> · /app.js.map</p></header>
+  <p class="observation">sourceMappingURL resolves with HTTP 200</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/app.js.map</dd>
+      <dt>HTTP method</dt><dd>HEAD</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>sourceMappingURL reference resolves with HEAD 200</dd>
+      <dt>Mode</dt><dd>READ_ONLY</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/app.js.map</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>sourceMappingURL reference resolves with HEAD 200</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Source map is fetched and parsed as JSON before being reported; soft-404 HTML is rejected.</dd>
+      <dt>Known limitations</dt><dd>Not recorded</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/app.js.map</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/app.js.map</dd><dt>HTTP method</dt><dd>HEAD</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>sourceMappingURL reference resolves with HEAD 200. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>sourceMappingURL resolves with HTTP 200</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Not recorded</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Do not deploy .map files publicly</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> HEAD http://127.0.0.1:37471/app.js.map -&gt; 200<br><code>http://127.0.0.1:37471/app.js.map</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 f0db17488246a3f3a54c467376802ff268b4df09e90fd03d7c48bfddc5ca3853</span></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-JS-003 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>sourceMappingURL resolves with HTTP 200 <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="info" data-search="apx-9fbefeb224 web-info-001 version disclosed in server http://127.0.0.1:37471 server [] [&#x27;cwe-200&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev info'>info</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Version disclosed in server</h3><p class="meta"><code>APX-9FBEFEB224</code> · rule <code>WEB-INFO-001</code> · <code>http://127.0.0.1:37471</code> · server</p></header>
+  <p class="observation">server: Apache/2.4.49 (Unix) PHP/7.4.3</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Server/X-Powered-By headers containing versions</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Server/X-Powered-By headers containing versions</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Only version-bearing banners are flagged; the header text is reported as evidence, never combined into an unverified vulnerability claim.</dd>
+      <dt>Known limitations</dt><dd>Disclosure is low risk by itself</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>server</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>server</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Server/X-Powered-By headers containing versions. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>server: Apache/2.4.49 (Unix) PHP/7.4.3</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Disclosure is low risk by itself</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> A response or resource exposes information beyond the intended audience.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>info</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Suppress version banners</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> server header contains a version<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 40fc8c8769b24352ed28f730097a79765a6b174d9bd55d95bda5f728f48e7c5b</span><p class='detail'>HTTP 200 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:44 GMT
+content-type: text/html; charset=utf-8
+content-length: 641
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-INFO-001 reported status &#x27;executed&#x27; with 2 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>server: Apache/2.4.49 (Unix) PHP/7.4.3 <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Disclosure is low risk by itself</p>
+</article>
+<article class="finding confirmed" data-state="CONFIRMED" data-severity="info" data-search="apx-a152577788 web-info-001 version disclosed in x-powered-by http://127.0.0.1:37471 x-powered-by [] [&#x27;cwe-200&#x27;]">
+  <header><div><span class='badge state'>CONFIRMED</span> <span class='badge sev info'>info</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Version disclosed in x-powered-by</h3><p class="meta"><code>APX-A152577788</code> · rule <code>WEB-INFO-001</code> · <code>http://127.0.0.1:37471</code> · x-powered-by</p></header>
+  <p class="observation">x-powered-by: PHP/7.4.3</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Server/X-Powered-By headers containing versions</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Server/X-Powered-By headers containing versions</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd><dt>Reproduction</dt><dd>verified_in_scan</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Only version-bearing banners are flagged; the header text is reported as evidence, never combined into an unverified vulnerability claim.</dd>
+      <dt>Known limitations</dt><dd>Disclosure is low risk by itself</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: CONFIRMED → CONFIRMED — verification criteria met: directly observable in a single response and repeatable</li></ul><p class="muted">CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>x-powered-by</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>x-powered-by</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Server/X-Powered-By headers containing versions. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>x-powered-by: PHP/7.4.3</dd>
+      <dt>Outcome</dt><dd>Verified by the declared deterministic or multi-evidence criteria</dd>
+      <dt>Reproducibility limitations</dt><dd>Disclosure is low risk by itself</dd>
+      <dt>Additional evidence required</dt><dd>None recorded as required</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> A response or resource exposes information beyond the intended audience.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>info</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Suppress version banners</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> x-powered-by header contains a version<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 3d227d6fd07b9e83b1659a39c3cd8d66969aa38903b590b71e05ee26b9fb4d06</span><p class='detail'>HTTP 200 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:44 GMT
+content-type: text/html; charset=utf-8
+content-length: 641
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-INFO-001 reported status &#x27;executed&#x27; with 2 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>x-powered-by: PHP/7.4.3 <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>VERIFIED</span><br>Recorded state CONFIRMED. CONFIRMED: verification criteria met: directly observable in a single response and repeatable. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>VERIFIED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Disclosure is low risk by itself</p>
+</article>
+<article class="finding potential" data-state="POTENTIAL" data-severity="high" data-search="apx-1ff203ab42 web-js-002 possible aws access key id in client script http://127.0.0.1:37471 /app.js:3 [] [&#x27;cwe-798&#x27;, &#x27;cwe-540&#x27;]">
+  <header><div><span class='badge state'>POTENTIAL</span> <span class='badge sev high'>high</span> <span class='badge conf'>confidence medium</span></div>
+  <h3>Possible AWS access key id in client script</h3><p class="meta"><code>APX-1FF203AB42</code> · rule <code>WEB-JS-002</code> · <code>http://127.0.0.1:37471</code> · /app.js:3</p></header>
+  <p class="observation">Secret-like pattern matched. Value redacted and not used or validated.</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/app.js:3</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Regex for private-key blocks, AWS key ids, bearer tokens; values are redacted and never used</dd>
+      <dt>Mode</dt><dd>READ_ONLY</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/app.js:3</dd>
+      <dt>Rationale</dt><dd>POTENTIAL: state unchanged. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Regex for private-key blocks, AWS key ids, bearer tokens; values are redacted and never used</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Requires manual review; exploitation was not established</dd><dt>Reproduction</dt><dd>not_verified</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>medium — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Format-match only (e.g. AKIA key id pattern); value redacted, never used against any service; always POTENTIAL.</dd>
+      <dt>Known limitations</dt><dd>Pattern match; may be a public identifier</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: POTENTIAL → POTENTIAL — state unchanged</li></ul><p class="muted">POTENTIAL: state unchanged. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/app.js:3</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/app.js:3</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Regex for private-key blocks, AWS key ids, bearer tokens; values are redacted and never used. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Secret-like pattern matched. Value redacted and not used or validated.</dd>
+      <dt>Outcome</dt><dd>Requires manual review; exploitation was not established</dd>
+      <dt>Reproducibility limitations</dt><dd>Pattern match; may be a public identifier</dd>
+      <dt>Additional evidence required</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> A credential or key is embedded in the delivered artifact.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>high</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>medium</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Rotate and remove secret</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>heuristic indicator; requires manual or lab verification</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>source_snippet</b> AWS access key id pattern at line 3<br><code>http://127.0.0.1:37471/app.js:3</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 5d1cfb08c8e0e0e9c9d222baa317a06c79c0d57dbced0a1c53390af70ada82f9</span><p class='detail'>[value redacted]</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-JS-002 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Secret-like pattern matched. Value redacted and not used or validated. <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): source_snippet <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state POTENTIAL. POTENTIAL: state unchanged. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Pattern match; may be a public identifier</p>
+</article>
+<article class="finding potential" data-state="POTENTIAL" data-severity="high" data-search="apx-c15751f3e8 web-sqli-001 sql error message triggered via &#x27;id&#x27; http://127.0.0.1:37471 /item?id [] [&#x27;cwe-89&#x27;]">
+  <header><div><span class='badge state'>POTENTIAL</span> <span class='badge sev high'>high</span> <span class='badge conf'>confidence medium</span></div>
+  <h3>SQL error message triggered via &#x27;id&#x27;</h3><p class="meta"><code>APX-C15751F3E8</code> · rule <code>WEB-SQLI-001</code> · <code>http://127.0.0.1:37471</code> · /item?id</p></header>
+  <p class="observation">A trailing single quote produced a database error signature on two repeated probes; the baseline and a benign control did not. This is an error-based injection signal, not proof that data can be extracted.</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/item?id</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Append a single quote to a parameter; flag DB error signatures that are absent from the baseline</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:47Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:47Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/item?id=1; http://127.0.0.1:37471/item?id=1&#x27;; http://127.0.0.1:37471/item?id=1apexcontrol</dd>
+      <dt>Rationale</dt><dd>POTENTIAL: state unchanged. Independent evidence items: 3.</dd>
+      <dt>Conditions</dt><dd>Append a single quote to a parameter; flag DB error signatures that are absent from the baseline</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Requires manual review; exploitation was not established</dd><dt>Reproduction</dt><dd>not_verified</dd>
+      <dt>Independent evidence</dt><dd>3</dd>
+      <dt>Independent corroboration</dt><dd>3 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>medium — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Baseline comparison; signature must be new</dd>
+      <dt>Known limitations</dt><dd>Repeated identical probes are reproducibility checks, not independent evidence sources.</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: POTENTIAL → POTENTIAL — state unchanged</li></ul><p class="muted">POTENTIAL: state unchanged. Independent evidence items: 3.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/item?id</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/item?id</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Append a single quote to a parameter; flag DB error signatures that are absent from the baseline. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>A trailing single quote produced a database error signature on two repeated probes; the baseline and a benign control did not. This is an error-based injection signal, not proof that data can be extracted.</dd>
+      <dt>Outcome</dt><dd>Requires manual review; exploitation was not established</dd>
+      <dt>Reproducibility limitations</dt><dd>Repeated identical probes are reproducibility checks, not independent evidence sources.</dd>
+      <dt>Additional evidence required</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> Untrusted input reaches a SQL statement without effective parameterization.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>high</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>medium</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Use parameterized queries</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>heuristic indicator; requires manual or lab verification</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (4)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> Baseline response contains no SQL error signature<br><code>http://127.0.0.1:37471/item?id=1</code><br><span class='muted'>Collected 2026-12-19T23:51:46Z · SHA-256 82abf349553f0212588d2611a91d7974c1a56541b249d67acf4cf7396c517a22</span><p class='detail'>stable=True similarity=1.00; HTTP 200</p></li><li><b>http_exchange</b> Benign control value contains no SQL error signature<br><code>http://127.0.0.1:37471/item?id=1apexcontrol</code><br><span class='muted'>Collected 2026-12-19T23:51:46Z · SHA-256 9c7a3757329b376664ce41ad57ec50629306577369bef4c261ecaa2728a7a1c9</span><p class='detail'>control value appended without SQL metacharacters; HTTP 200</p></li><li><b>http_exchange</b> error signature on repeated quote probe 1: You have an error in your SQL syntax<br><code>http://127.0.0.1:37471/item?id=1&#x27;</code><br><span class='muted'>Collected 2026-12-19T23:51:46Z · SHA-256 d79095933cd9053e079402c1987350a42e1c7df41eec9ef670b85ce3370369ea</span><p class='detail'>HTTP 500; identical probe repeated to check reproducibility</p></li><li><b>http_exchange</b> error signature on repeated quote probe 2: You have an error in your SQL syntax<br><code>http://127.0.0.1:37471/item?id=1&#x27;</code><br><span class='muted'>Collected 2026-12-19T23:51:46Z · SHA-256 424966f42f5eefdcfad5a41649a129bd0e52b80069ae7cd4180c72fa1d4277d3</span><p class='detail'>HTTP 500; identical probe repeated to check reproducibility</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-SQLI-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:47Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>A trailing single quote produced a database error signature on two repeated probes; the baseline and a benign control did not. This is an error-based injection signal, not proof that data can be extracted. <span class='muted'>2026-12-19T23:51:46Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>4 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:46Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state POTENTIAL. POTENTIAL: state unchanged. Independent evidence items: 3. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Repeated identical probes are reproducibility checks, not independent evidence sources.</p>
+</article>
+<article class="finding potential" data-state="POTENTIAL" data-severity="medium" data-search="apx-86a1199772 web-js-001 dom sink .innerhtml = near url-derived source http://127.0.0.1:37471 /app.js:2 [] [&#x27;cwe-79&#x27;]">
+  <header><div><span class='badge state'>POTENTIAL</span> <span class='badge sev medium'>medium</span> <span class='badge conf'>confidence low</span></div>
+  <h3>DOM sink .innerHTML = near URL-derived source</h3><p class="meta"><code>APX-86A1199772</code> · rule <code>WEB-JS-001</code> · <code>http://127.0.0.1:37471</code> · /app.js:2</p></header>
+  <p class="observation">A dangerous sink appears near a browser-controlled source. Hypothesis only: data flow not proven.</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/app.js:2</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Static scan of same-origin JS for innerHTML/document.write/eval fed by location/URL sources</dd>
+      <dt>Mode</dt><dd>READ_ONLY</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/app.js:2</dd>
+      <dt>Rationale</dt><dd>POTENTIAL: state unchanged. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Static scan of same-origin JS for innerHTML/document.write/eval fed by location/URL sources</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Requires manual review; exploitation was not established</dd><dt>Reproduction</dt><dd>not_verified</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>low — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>Sink-near-source heuristic on fetched scripts; always POTENTIAL because data flow is not proven and no browser executes the code.</dd>
+      <dt>Known limitations</dt><dd>Pattern hypothesis only</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: POTENTIAL → POTENTIAL — state unchanged</li></ul><p class="muted">POTENTIAL: state unchanged. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/app.js:2</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/app.js:2</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Static scan of same-origin JS for innerHTML/document.write/eval fed by location/URL sources. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>A dangerous sink appears near a browser-controlled source. Hypothesis only: data flow not proven.</dd>
+      <dt>Outcome</dt><dd>Requires manual review; exploitation was not established</dd>
+      <dt>Reproducibility limitations</dt><dd>Pattern hypothesis only</dd>
+      <dt>Additional evidence required</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> Untrusted input reaches an HTML response without context-appropriate encoding.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>medium</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>low</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Use textContent / safe sinks; sanitize</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>heuristic indicator; requires manual or lab verification</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>source_snippet</b> .innerHTML = location.hash<br><code>http://127.0.0.1:37471/app.js:2</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 e0359b4694ba40f9871f1932cd8c6e1d7f074f0f6147db89db213b6e8ec69a5e</span></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-JS-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>A dangerous sink appears near a browser-controlled source. Hypothesis only: data flow not proven. <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): source_snippet <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state POTENTIAL. POTENTIAL: state unchanged. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Pattern hypothesis only</p>
+</article>
+<article class="finding potential" data-state="POTENTIAL" data-severity="medium" data-search="apx-9e1df80c8b web-xss-001 unencoded reflection of parameter &#x27;name&#x27; http://127.0.0.1:37471 /greet?name [] [&#x27;cwe-79&#x27;, &#x27;cwe-80&#x27;]">
+  <header><div><span class='badge state'>POTENTIAL</span> <span class='badge sev medium'>medium</span> <span class='badge conf'>confidence medium</span></div>
+  <h3>Unencoded reflection of parameter &#x27;name&#x27;</h3><p class="meta"><code>APX-9E1DF80C8B</code> · rule <code>WEB-XSS-001</code> · <code>http://127.0.0.1:37471</code> · /greet?name</p></header>
+  <p class="observation">HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed.</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/greet?name</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:46Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:46Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/greet?name=apx8d4b5afe&quot;&#x27;&lt;apx8d4b5afe&gt;; http://127.0.0.1:37471/greet?name=apxcd599b49&quot;&#x27;&lt;apxcd599b49&gt;</dd>
+      <dt>Rationale</dt><dd>POTENTIAL: state unchanged. Independent evidence items: 2.</dd>
+      <dt>Conditions</dt><dd>Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Requires manual review; exploitation was not established</dd><dt>Reproduction</dt><dd>not_verified</dd>
+      <dt>Independent evidence</dt><dd>2</dd>
+      <dt>Independent corroboration</dt><dd>2 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>medium — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HTML-encoded reflection and non-HTML content types are ignored</dd>
+      <dt>Known limitations</dt><dd>Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here.</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>two independent observations agree</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: POTENTIAL → POTENTIAL — state unchanged</li></ul><p class="muted">POTENTIAL: state unchanged. Independent evidence items: 2.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/greet?name</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/greet?name</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed.</dd>
+      <dt>Outcome</dt><dd>Requires manual review; exploitation was not established</dd>
+      <dt>Reproducibility limitations</dt><dd>Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here.</dd>
+      <dt>Additional evidence required</dt><dd>two independent observations agree</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> Untrusted input reaches an HTML response without context-appropriate encoding.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>medium</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>medium</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Context-aware output encoding; CSP as defence in depth</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>two independent observations agree</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (2)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> canary &lt;apxcd599b49&gt; reflected unencoded<br><code>http://127.0.0.1:37471/greet?name=apxcd599b49&quot;&#x27;&lt;apxcd599b49&gt;</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 b297fda90f0c4187a964656172b38957cf530c3099500b4f6fa40ec03dbba67e</span><p class='detail'>param=name
+HTTP 200
+context: &lt;html&gt;&lt;body&gt;Hello apxcd599b49&quot;&#x27;&lt;apxcd599b49&gt;&lt;/body&gt;&lt;/html&gt;</p></li><li><b>http_exchange</b> canary &lt;apx8d4b5afe&gt; reflected unencoded<br><code>http://127.0.0.1:37471/greet?name=apx8d4b5afe&quot;&#x27;&lt;apx8d4b5afe&gt;</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 3be670e2e0f22ee9c0fd40446337a7e230bbe71aebce7c61c74639f22d7d889f</span><p class='detail'>param=name
+HTTP 200
+context: &lt;html&gt;&lt;body&gt;Hello apx8d4b5afe&quot;&#x27;&lt;apx8d4b5afe&gt;&lt;/body&gt;&lt;/html&gt;</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-XSS-001 reported status &#x27;executed&#x27; with 2 finding(s). <span class='muted'>2026-12-19T23:51:46Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed. <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>2 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state POTENTIAL. POTENTIAL: state unchanged. Independent evidence items: 2. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here.</p>
+</article>
+<article class="finding potential" data-state="POTENTIAL" data-severity="medium" data-search="apx-a5fa5aabc7 web-xss-001 unencoded reflection of parameter &#x27;q&#x27; http://127.0.0.1:37471 /search?q [] [&#x27;cwe-79&#x27;, &#x27;cwe-80&#x27;]">
+  <header><div><span class='badge state'>POTENTIAL</span> <span class='badge sev medium'>medium</span> <span class='badge conf'>confidence medium</span></div>
+  <h3>Unencoded reflection of parameter &#x27;q&#x27;</h3><p class="meta"><code>APX-A5FA5AABC7</code> · rule <code>WEB-XSS-001</code> · <code>http://127.0.0.1:37471</code> · /search?q</p></header>
+  <p class="observation">HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed.</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>/search?q</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:46Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:46Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471/search?q=apx3135fe88&quot;&#x27;&lt;apx3135fe88&gt;; http://127.0.0.1:37471/search?q=apxbb7b4cf9&quot;&#x27;&lt;apxbb7b4cf9&gt;</dd>
+      <dt>Rationale</dt><dd>POTENTIAL: state unchanged. Independent evidence items: 2.</dd>
+      <dt>Conditions</dt><dd>Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Requires manual review; exploitation was not established</dd><dt>Reproduction</dt><dd>not_verified</dd>
+      <dt>Independent evidence</dt><dd>2</dd>
+      <dt>Independent corroboration</dt><dd>2 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>medium — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HTML-encoded reflection and non-HTML content types are ignored</dd>
+      <dt>Known limitations</dt><dd>Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here.</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>two independent observations agree</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: POTENTIAL → POTENTIAL — state unchanged</li></ul><p class="muted">POTENTIAL: state unchanged. Independent evidence items: 2.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>/search?q</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>/search?q</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed.</dd>
+      <dt>Outcome</dt><dd>Requires manual review; exploitation was not established</dd>
+      <dt>Reproducibility limitations</dt><dd>Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here.</dd>
+      <dt>Additional evidence required</dt><dd>two independent observations agree</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (INFERRED):</b> Untrusted input reaches an HTML response without context-appropriate encoding.<br><span class="muted">Inferred from the recorded weakness class and observation; not independently established as the implementation root cause.</span></p>
+      <dl><dt>Severity</dt><dd>medium</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>medium</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Context-aware output encoding; CSP as defence in depth</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>two independent observations agree</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (2)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> canary &lt;apx3135fe88&gt; reflected unencoded<br><code>http://127.0.0.1:37471/search?q=apx3135fe88&quot;&#x27;&lt;apx3135fe88&gt;</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 bfb31cb81348dd5b50fcf182731abd5943b8d3e26ff57b06bc50bcec5843334e</span><p class='detail'>param=q
+HTTP 200
+context: &lt;html&gt;&lt;body&gt;Results for apx3135fe88&quot;&#x27;&lt;apx3135fe88&gt;&lt;/body&gt;&lt;/html&gt;</p></li><li><b>http_exchange</b> canary &lt;apxbb7b4cf9&gt; reflected unencoded<br><code>http://127.0.0.1:37471/search?q=apxbb7b4cf9&quot;&#x27;&lt;apxbb7b4cf9&gt;</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 598c7d3db0c89880f091c21806f193e66903029404f7748ca49f21088445858a</span><p class='detail'>param=q
+HTTP 200
+context: &lt;html&gt;&lt;body&gt;Results for apxbb7b4cf9&quot;&#x27;&lt;apxbb7b4cf9&gt;&lt;/body&gt;&lt;/html&gt;</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-XSS-001 reported status &#x27;executed&#x27; with 2 finding(s). <span class='muted'>2026-12-19T23:51:46Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed. <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>2 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state POTENTIAL. POTENTIAL: state unchanged. Independent evidence items: 2. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>INFERRED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here.</p>
+</article>
+<article class="finding potential" data-state="POTENTIAL" data-severity="low" data-search="apx-6ce2b89ddc web-meth-001 methods advertised: trace, put, delete http://127.0.0.1:37471 trace,put,delete [] [&#x27;cwe-749&#x27;]">
+  <header><div><span class='badge state'>POTENTIAL</span> <span class='badge sev low'>low</span> <span class='badge conf'>confidence low</span></div>
+  <h3>Methods advertised: TRACE, PUT, DELETE</h3><p class="meta"><code>APX-6CE2B89DDC</code> · rule <code>WEB-METH-001</code> · <code>http://127.0.0.1:37471</code> · TRACE,PUT,DELETE</p></header>
+  <p class="observation">Allow: GET, POST, HEAD, OPTIONS, TRACE, PUT, DELETE</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>OPTIONS</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>OPTIONS and read Allow header for TRACE/PUT/DELETE/CONNECT</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:45Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:45Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>POTENTIAL: state unchanged. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>OPTIONS and read Allow header for TRACE/PUT/DELETE/CONNECT</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Requires manual review; exploitation was not established</dd><dt>Reproduction</dt><dd>not_verified</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>low — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>OPTIONS/Allow advertises capability only; findings stay POTENTIAL because the server may still reject the method. Dangerous methods are never invoked.</dd>
+      <dt>Known limitations</dt><dd>Allow header may differ from actual enforcement; we do not send state-changing methods</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: POTENTIAL → POTENTIAL — state unchanged</li></ul><p class="muted">POTENTIAL: state unchanged. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>TRACE,PUT,DELETE</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>TRACE,PUT,DELETE</dd><dt>HTTP method</dt><dd>OPTIONS</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>OPTIONS and read Allow header for TRACE/PUT/DELETE/CONNECT. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Allow: GET, POST, HEAD, OPTIONS, TRACE, PUT, DELETE</dd>
+      <dt>Outcome</dt><dd>Requires manual review; exploitation was not established</dd>
+      <dt>Reproducibility limitations</dt><dd>Allow header may differ from actual enforcement; we do not send state-changing methods</dd>
+      <dt>Additional evidence required</dt><dd>heuristic indicator; requires manual or lab verification</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>low</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>low</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Disable unneeded methods</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>heuristic indicator; requires manual or lab verification</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> OPTIONS response<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:45Z · SHA-256 0cc0a68e40f185deeb61adf488d4a2a2ad9a797c8d31652f252eec8c2947524d</span><p class='detail'>HTTP 204 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:45 GMT
+content-type: text/html; charset=utf-8
+content-length: 0
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+allow: GET, POST, HEAD, OPTIONS, TRACE, PUT, DELETE
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-METH-001 reported status &#x27;executed&#x27; with 1 finding(s). <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Allow: GET, POST, HEAD, OPTIONS, TRACE, PUT, DELETE <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:45Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state POTENTIAL. POTENTIAL: state unchanged. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Allow header may differ from actual enforcement; we do not send state-changing methods</p>
+</article>
+<article class="finding informational" data-state="INFORMATIONAL" data-severity="info" data-search="apx-54f254c16c web-hdr-001 missing referrer-policy http://127.0.0.1:37471 referrer-policy [] [&#x27;cwe-693&#x27;, &#x27;cwe-1021&#x27;]">
+  <header><div><span class='badge state'>INFORMATIONAL</span> <span class='badge sev info'>info</span> <span class='badge conf'>confidence high</span></div>
+  <h3>Missing Referrer-Policy</h3><p class="meta"><code>APX-54F254C16C</code> · rule <code>WEB-HDR-001</code> · <code>http://127.0.0.1:37471</code> · Referrer-Policy</p></header>
+  <p class="observation">Referrer-Policy header missing</p>
+  <div class="grid">
+    <section><h4>Affected component</h4><dl>
+      <dt>Target domain</dt><dd>127.0.0.1</dd><dt>IP address</dt><dd>Not recorded</dd>
+      <dt>Application</dt><dd>Not recorded</dd>
+      <dt>URL</dt><dd>http://127.0.0.1:37471</dd><dt>Endpoint</dt><dd>Not recorded</dd>
+      <dt>HTTP method</dt><dd>Not recorded</dd><dt>Parameter</dt><dd>Not recorded</dd>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Function or method</dt><dd>Not recorded</dd>
+      <dt>Plugin</dt><dd>Not recorded</dd><dt>Theme</dt><dd>Not recorded</dd>
+      <dt>Component version</dt><dd>Not recorded</dd>
+      <dt>Affected software version</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Source-code context</h4><dl>
+      <dt>File</dt><dd>Not recorded</dd><dt>Line</dt><dd>Not recorded</dd>
+      <dt>Column</dt><dd>Not recorded</dd>
+      <dt>Function</dt><dd>Not recorded</dd>
+      <dt>Category</dt><dd>Not recorded</dd>
+      <dt>Parser or analysis method</dt><dd>Not recorded</dd>
+      <dt>Provenance</dt><dd>Not recorded</dd>
+      <dt>Call chain</dt><dd>Not recorded</dd>
+      <dt>Data flow</dt><dd>Not recorded</dd></dl></section>
+    <section><h4>Detection</h4><dl>
+      <dt>Module</dt><dd>web</dd><dt>Method</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd>
+      <dt>Mode</dt><dd>SAFE_ACTIVE</dd><dt>Rule version</dt><dd>1.0</dd>
+      <dt>Detection timestamp</dt><dd>2026-12-19T23:51:44Z</dd>
+      <dt>Execution</dt><dd>executed · 2026-12-19T23:51:44Z</dd>
+      <dt>Evidence source</dt><dd>http://127.0.0.1:37471</dd>
+      <dt>Rationale</dt><dd>INFORMATIONAL: state unchanged. Independent evidence items: 1.</dd>
+      <dt>Conditions</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy</dd></dl></section>
+  </div>
+  <details open><summary>Verification and reproduction</summary><dl>
+      <dt>Status</dt><dd>Informational observation; no vulnerability claim</dd><dt>Reproduction</dt><dd>not_applicable</dd>
+      <dt>Independent evidence</dt><dd>1</dd>
+      <dt>Independent corroboration</dt><dd>1 independent evidence item(s) recorded</dd>
+      <dt>Confidence</dt><dd>high — Ordinal: high=deterministic or corroborated, medium=single signal, low=indicator only</dd>
+      <dt>False-positive considerations</dt><dd>HSTS only expected over HTTPS; frame-ancestors counts as clickjacking protection</dd>
+      <dt>Known limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Exploitation established</dt><dd>no</dd>
+      <dt>Method</dt><dd>directly observable in a single response and repeatable</dd></dl>
+      <ul><li>2026-12-19T23:51:47Z: INFORMATIONAL → INFORMATIONAL — state unchanged</li></ul><p class="muted">INFORMATIONAL: state unchanged. Independent evidence items: 1.</p></details>
+  <details><summary>Reproduction and validation</summary><dl>
+      <dt>Test environment</dt><dd>Target http://127.0.0.1:37471; web profile</dd><dt>Target component</dt><dd>Referrer-Policy</dd>
+      <dt>Preconditions</dt><dd>Not recorded</dd><dt>Required authorization</dt><dd>apex-quality (reference local lab)</dd>
+      <dt>Endpoint or source location</dt><dd>Referrer-Policy</dd><dt>HTTP method</dt><dd>Not recorded</dd>
+      <dt>Parameter</dt><dd>Not recorded</dd><dt>Safe procedure</dt><dd>Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy. Recorded detection procedure only; do not repeat it against production without authorization.</dd>
+      <dt>Expected secure behavior</dt><dd>Not recorded</dd>
+      <dt>Actual observed behavior</dt><dd>Referrer-Policy header missing</dd>
+      <dt>Outcome</dt><dd>Informational observation; no vulnerability claim</dd>
+      <dt>Reproducibility limitations</dt><dd>Headers set only on some routes may be missed</dd>
+      <dt>Additional evidence required</dt><dd>directly observable in a single response and repeatable</dd></dl></details>
+  <details><summary>Root cause, impact and risk</summary>
+      <p><b>Root cause (NOT_ESTABLISHED):</b> The underlying implementation root cause was not established by the recorded evidence.<br><span class="muted">The finding records the observed condition only. Do not treat this as a confirmed causal analysis.</span></p>
+      <dl><dt>Severity</dt><dd>info</dd><dt>Rationale</dt><dd>Impact if the weakness is real; independent of confidence</dd>
+      <dt>Confidence</dt><dd>high</dd><dt>Exploitation</dt><dd>Not tested</dd>
+      <dt>Exploitation probability</dt><dd>Not estimated</dd><dt>Business risk</dt><dd>Not assessed by this scan</dd>
+      <dt>Attack prerequisites</dt><dd>Not recorded</dd>
+      <dt>Authentication requirements</dt><dd>Not recorded</dd>
+      <dt>User interaction</dt><dd>Not recorded</dd>
+      <dt>Scope considerations</dt><dd>Not recorded</dd>
+      <dt>Affected asset importance</dt><dd>Not recorded</dd>
+      <dt>CVSS</dt><dd>Not recorded (version Not recorded)</dd><dt>CVSS vector</dt><dd>Not recorded</dd>
+      <dt>CVSS note</dt><dd>CVSS was not calculated. The impact metrics needed for a score (attack vector, attack complexity, privileges required, user interaction, scope, and confidentiality, integrity and availability impact) were not recorded for this finding.</dd>
+      <dt>EPSS</dt><dd>Not recorded</dd><dt>CISA KEV</dt><dd>Not recorded</dd>
+      <dt>Risk calculation</dt><dd>Impact if the weakness is real; independent of confidence</dd></dl></details>
+  <details><summary>Remediation</summary><dl>
+      <dt>Immediate mitigation</dt><dd>Not recorded</dd><dt>Permanent fix</dt><dd>Add the missing headers at the application or reverse proxy</dd>
+      <dt>Secure example</dt><dd>Not recorded</dd><dt>Patch</dt><dd>Not recorded</dd>
+      <dt>Fixed version</dt><dd>Not recorded</dd><dt>Vendor advisory</dt><dd>Not recorded</dd>
+      <dt>Verification</dt><dd>directly observable in a single response and repeatable</dd><dt>Regression prevention</dt><dd>Not recorded</dd></dl></details>
+  <details><summary>CVE and references</summary><p>No CVE associated</p><p class="muted">No CVE identifier is associated with this finding.</p><ul><li>None recorded</li></ul></details>
+  <details><summary>Evidence (1)</summary><p class="muted">Sealed and redacted evidence only. Original sensitive evidence is not exposed by this report.</p><ul class="evidence"><li><b>http_exchange</b> Referrer-Policy header missing<br><code>http://127.0.0.1:37471</code><br><span class='muted'>Collected 2026-12-19T23:51:44Z · SHA-256 d98ef5b7480f07df5f903dc56559968fd8a345b70f5986682a1975ec4ee0096f</span><p class='detail'>HTTP 200 http://127.0.0.1:37471
+server: Apache/2.4.49 (Unix) PHP/7.4.3
+date: Sat, 19 Dec 2026 23:51:44 GMT
+content-type: text/html; charset=utf-8
+content-length: 641
+connection: close
+x-powered-by: PHP/7.4.3
+set-cookie: [REDACTED]; Path=/
+</p></li></ul></details>
+  <details><summary>Discovery methodology</summary><ol><li><b>Authorization and scope</b> <span class='badge prov'>OBSERVED</span><br>Mode 5; authorized by apex-quality; reference local lab. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Asset discovery</b> <span class='badge prov'>OBSERVED</span><br>Asset recorded with discovery source &#x27;http&#x27; and confidence &#x27;medium&#x27;. <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Detection test</b> <span class='badge prov'>OBSERVED</span><br>Rule WEB-HDR-001 reported status &#x27;executed&#x27; with 4 finding(s). <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Observation</b> <span class='badge prov'>OBSERVED</span><br>Referrer-Policy header missing <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Evidence collection</b> <span class='badge prov'>OBSERVED</span><br>1 evidence item(s): http_exchange <span class='muted'>2026-12-19T23:51:44Z</span></li><li><b>Classification</b> <span class='badge prov'>DERIVED</span><br>Recorded state INFORMATIONAL. INFORMATIONAL: state unchanged. Independent evidence items: 1. <span class='muted'>Not recorded</span></li></ol><p><b>Provenance complete:</b> yes</p><p>observation: <span class='badge prov'>OBSERVED</span> affected_component: <span class='badge prov'>OBSERVED</span> root_cause: <span class='badge prov'>NOT_RECORDED</span> impact: <span class='badge prov'>DERIVED</span> remediation: <span class='badge prov'>DERIVED</span> verification: <span class='badge prov'>DERIVED</span> evidence: <span class='badge prov'>OBSERVED</span></p></details>
+  <p class="limitations"><b>Limitations:</b> Headers set only on some routes may be missed</p>
+</article></div><p id="no-match" class="empty" hidden>No findings match the current filters.</p></section>
+
+
+
+<section id="coverage"><h2>Coverage</h2><p>Coverage counts successfully executed tests among applicable implemented tests. No findings in a domain does not mean the domain is secure.</p><table><tr><th>Domain</th><th>Registered</th><th>Implemented</th><th>Executed</th><th>N/A</th><th>Not run</th><th>Coverage of applicable</th></tr><tr><td>ai</td><td>4</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>api</td><td>11</td><td>11</td><td>2</td><td>0</td><td>9</td><td>18.2%</td></tr><tr><td>blockchain</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>cicd</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0.0%</td></tr><tr><td>cloud</td><td>5</td><td>5</td><td>0</td><td>0</td><td>5</td><td>0.0%</td></tr><tr><td>container</td><td>5</td><td>5</td><td>0</td><td>0</td><td>5</td><td>0.0%</td></tr><tr><td>database</td><td>6</td><td>6</td><td>0</td><td>0</td><td>6</td><td>0.0%</td></tr><tr><td>desktop</td><td>3</td><td>3</td><td>0</td><td>0</td><td>3</td><td>0.0%</td></tr><tr><td>dns</td><td>3</td><td>3</td><td>0</td><td>3</td><td>0</td><td>0.0%</td></tr><tr><td>edge</td><td>5</td><td>5</td><td>0</td><td>0</td><td>5</td><td>0.0%</td></tr><tr><td>ics</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>identity</td><td>4</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>mobile</td><td>4</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>network</td><td>6</td><td>6</td><td>0</td><td>2</td><td>4</td><td>0.0%</td></tr><tr><td>nuclei</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>os</td><td>4</td><td>4</td><td>0</td><td>0</td><td>4</td><td>0.0%</td></tr><tr><td>privacy</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>research</td><td>9</td><td>9</td><td>0</td><td>0</td><td>9</td><td>0.0%</td></tr><tr><td>source</td><td>14</td><td>14</td><td>0</td><td>0</td><td>14</td><td>0.0%</td></tr><tr><td>web</td><td>31</td><td>31</td><td>12</td><td>2</td><td>17</td><td>41.4%</td></tr><tr><td>wireless_iot</td><td>2</td><td>2</td><td>0</td><td>0</td><td>2</td><td>0.0%</td></tr><tr><td>wordpress</td><td>28</td><td>28</td><td>0</td><td>0</td><td>28</td><td>0.0%</td></tr></table></section>
+
+<section id="quality"><h2>Report quality</h2><p>Passed: <b>True</b> · errors 0 · warnings 0</p><table><tr><th>Severity</th><th>Code</th><th>Message</th><th>Finding</th></tr><tr><td colspan='4'>No report quality issues.</td></tr></table></section>
+<section id="limitations"><h2>Limitations</h2><ul><li>Static or version-based findings are never promoted to exploit-confirmed.</li><li>Coverage counts only implemented tests; catalogue-only (planned) tests are listed as gaps.</li><li>A finding not observed in a later scan is not automatically resolved; positive remediation verification is required.</li><li>The application map contains only observations recorded during this scan.</li><li>Discovered-but-unvisited pages are shown explicitly and were not assessed.</li><li>Architecture and RTIG edges are labelled observed, declared, documented or inferred; inferred edges were not executed.</li><li>Research hypotheses are not findings and are excluded from confirmed-vulnerability counts.</li><li>Security-control presence was inspected; control effectiveness was not tested unless a test run states otherwise.</li><li>No browser runtime observations were recorded; client-side behaviour remains untested.</li><li>Authorization matrix cells are populated only from actual identity-based comparisons.</li></ul></section>
+</main>
+
+<script>
+(function(){var q=document.getElementById('search'),st=document.getElementById('state-filter'),sv=document.getElementById('severity-filter'),items=[].slice.call(document.querySelectorAll('.finding')),none=document.getElementById('no-match');
+function apply(){var t=(q.value||'').toLowerCase(),s=st.value,v=sv.value,n=0;items.forEach(function(el){var ok=(!t||el.dataset.search.indexOf(t)>=0)&&(!s||el.dataset.state===s)&&(!v||el.dataset.severity===v);el.hidden=!ok;if(ok)n++;});none.hidden=n>0;}
+[q,st,sv].forEach(function(el){el.addEventListener('input',apply);el.addEventListener('change',apply);});})();
+</script>
+</body></html>

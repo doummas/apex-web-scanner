@@ -1,0 +1,29 @@
+{
+  "target": "apex/lab/fixtures/php/vuln/apex-demo-gallery.php",
+  "adapter": "libFuzzer",
+  "available": true,
+  "command": [
+    "apex/lab/fixtures/php/vuln/apex-demo-gallery.php",
+    "-max_total_time=2",
+    "-rss_limit_mb=1024",
+    "-artifact_prefix=/home/user/workspace/apex/apex-platform/apex/lab/fixtures/php/vuln/.apex-fuzz/artifacts/"
+  ],
+  "exit_code": 127,
+  "duration": 0.0,
+  "stats": {},
+  "crashes": [],
+  "metadata": {
+    "crashes_total": 0,
+    "crashes_deduped": 0,
+    "minimized": 0,
+    "regressions": []
+  },
+  "safety": {
+    "local_only": true,
+    "max_seconds": 2,
+    "memory_mb": 1024,
+    "isolated_process_group": true,
+    "network_namespace": true
+  },
+  "note": "Crashes are reliability signals, not confirmed vulnerabilities."
+}

@@ -1,0 +1,25 @@
+{
+ "tools": [
+  {
+   "name": "search",
+   "capabilities": [
+    "read"
+   ],
+   "scopes": [
+    "docs:read"
+   ],
+   "credentials": "search-ro"
+  },
+  {
+   "name": "shell",
+   "capabilities": [
+    "exec"
+   ],
+   "requires_approval": true,
+   "sandbox": true,
+   "scopes": [
+    "tmp"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "APEX",
+          "version": "0.11.0",
+          "informationUri": "https://example.invalid/apex",
+          "rules": [
+            {
+              "id": "API-DOC-001",
+              "name": "API documentation publicly exposed",
+              "shortDescription": {
+                "text": "API documentation publicly exposed"
+              },
+              "fullDescription": {
+                "text": "Fetch well-known OpenAPI/Swagger paths and parse"
+              },
+              "help": {
+                "text": "Restrict docs to authenticated users if the API is not public"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-200",
+                  "API9:2023"
+                ]
+              }
+            },
+            {
+              "id": "API-GQL-001",
+              "name": "GraphQL introspection enabled",
+              "shortDescription": {
+                "text": "GraphQL introspection enabled"
+              },
+              "fullDescription": {
+                "text": "POST minimal __typename and introspection query to discovered /graphql"
+              },
+              "help": {
+                "text": "Disable introspection in production"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-200",
+                  "API9:2023"
+                ]
+              }
+            },
+            {
+              "id": "WEB-COOKIE-001",
+              "name": "Cookie attribute weakness",
+              "shortDescription": {
+                "text": "Cookie attribute weakness"
+              },
+              "fullDescription": {
+                "text": "Parse Set-Cookie for Secure (https), HttpOnly, SameSite"
+              },
+              "help": {
+                "text": "Set Secure; HttpOnly; SameSite=Lax/Strict on session cookies"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-614",
+                  "CWE-1004",
+                  "CWE-1275",
+                  "WSTG-SESS-02"
+                ]
+              }
+            },
+            {
+              "id": "WEB-CORS-001",
+              "name": "Permissive CORS with credentials",
+              "shortDescription": {
+                "text": "Permissive CORS with credentials"
+              },
+              "fullDescription": {
+                "text": "Send two distinct unrelated Origin values; flag reflection with Access-Control-Allow-Credentials: true"
+              },
+              "help": {
+                "text": "Use a strict origin allowlist; never reflect arbitrary origins with credentials"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-942",
+                  "WSTG-CLNT-07"
+                ]
+              }
+            },
+            {
+              "id": "WEB-EXPOSE-001",
+              "name": "Sensitive file exposure",
+              "shortDescription": {
+                "text": "Sensitive file exposure"
+              },
+              "fullDescription": {
+                "text": "HEAD (metadata only) for a short fixed list; compare with random-path soft-404 baseline; content-type and length sanity"
+              },
+              "help": {
+                "text": "Remove the file from the web root and block via server config"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-538",
+                  "CWE-200",
+                  "WSTG-CONF-04"
+                ]
+              }
+            },
+            {
+              "id": "WEB-HDR-001",
+              "name": "Missing security response headers",
+              "shortDescription": {
+                "text": "Missing security response headers"
+              },
+              "fullDescription": {
+                "text": "Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy"
+              },
+              "help": {
+                "text": "Add the missing headers at the application or reverse proxy"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-693",
+                  "CWE-1021",
+                  "WSTG-CONF-07",
+                  "WSTG-CLNT-09"
+                ]
+              }
+            },
+            {
+              "id": "WEB-INFO-001",
+              "name": "Server/technology version disclosure",
+              "shortDescription": {
+                "text": "Server/technology version disclosure"
+              },
+              "fullDescription": {
+                "text": "Server/X-Powered-By headers containing versions"
+              },
+              "help": {
+                "text": "Suppress version banners"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-200",
+                  "WSTG-INFO-02"
+                ]
+              }
+            },
+            {
+              "id": "WEB-JS-001",
+              "name": "Dangerous DOM sink in client script",
+              "shortDescription": {
+                "text": "Dangerous DOM sink in client script"
+              },
+              "fullDescription": {
+                "text": "Static scan of same-origin JS for innerHTML/document.write/eval fed by location/URL sources"
+              },
+              "help": {
+                "text": "Use textContent / safe sinks; sanitize"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-79",
+                  "WSTG-CLNT-01"
+                ]
+              }
+            },
+            {
+              "id": "WEB-JS-002",
+              "name": "Secret-like value in client script",
+              "shortDescription": {
+                "text": "Secret-like value in client script"
+              },
+              "fullDescription": {
+                "text": "Regex for private-key blocks, AWS key ids, bearer tokens; values are redacted and never used"
+              },
+              "help": {
+                "text": "Rotate and remove secret"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "CWE-540",
+                  "WSTG-CONF-05"
+                ]
+              }
+            },
+            {
+              "id": "WEB-JS-003",
+              "name": "Source map exposed",
+              "shortDescription": {
+                "text": "Source map exposed"
+              },
+              "fullDescription": {
+                "text": "sourceMappingURL reference resolves with HEAD 200"
+              },
+              "help": {
+                "text": "Do not deploy .map files publicly"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-540"
+                ]
+              }
+            },
+            {
+              "id": "WEB-METH-001",
+              "name": "Risky HTTP methods advertised",
+              "shortDescription": {
+                "text": "Risky HTTP methods advertised"
+              },
+              "fullDescription": {
+                "text": "OPTIONS and read Allow header for TRACE/PUT/DELETE/CONNECT"
+              },
+              "help": {
+                "text": "Disable unneeded methods"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-749",
+                  "WSTG-CONF-06"
+                ]
+              }
+            },
+            {
+              "id": "WEB-REDIR-001",
+              "name": "Open redirect indicator",
+              "shortDescription": {
+                "text": "Open redirect indicator"
+              },
+              "fullDescription": {
+                "text": "Supply a reserved .invalid URL in redirect-style parameters; flag Location echo (redirect is not followed)"
+              },
+              "help": {
+                "text": "Allowlist redirect targets"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-601",
+                  "WSTG-CLNT-04"
+                ]
+              }
+            },
+            {
+              "id": "WEB-SQLI-001",
+              "name": "SQL error message indicator",
+              "shortDescription": {
+                "text": "SQL error message indicator"
+              },
+              "fullDescription": {
+                "text": "Append a single quote to a parameter; flag DB error signatures that are absent from the baseline"
+              },
+              "help": {
+                "text": "Use parameterized queries"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "WSTG-INPV-05"
+                ]
+              }
+            },
+            {
+              "id": "WEB-XSS-001",
+              "name": "Unencoded reflection of input (XSS/HTML injection indicator)",
+              "shortDescription": {
+                "text": "Unencoded reflection of input (XSS/HTML injection indicator)"
+              },
+              "fullDescription": {
+                "text": "Send benign alphanumeric canaries with HTML metacharacters; flag unencoded reflection in text/html"
+              },
+              "help": {
+                "text": "Context-aware output encoding; CSP as defence in depth"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-79",
+                  "CWE-80",
+                  "WSTG-INPV-01"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "WEB-CORS-001",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Arbitrary origin reflected with credentials - 2/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-8DA8A9AFFC"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "high",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "Origin https://apex-probe-a.invalid reflected with credentials",
+              "Origin https://apex-probe-b.invalid reflected with credentials"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-EXPOSE-001",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Sensitive path exposed: /.git/HEAD - /.git/HEAD responds 200 with non-error content type text/plain"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/.git/HEAD"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-CEC62BD5DB"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "high",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "HEAD /.git/HEAD -> 200 (text/plain, length 21)",
+              "1-byte range request -> 200"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-COOKIE-001",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Cookie 'sessionid': missing HttpOnly, missing SameSite - Set-Cookie for sessionid missing HttpOnly, missing SameSite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sessionid"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-4B16EBA640"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "medium",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "Set-Cookie header"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-REDIR-001",
+          "ruleIndex": 11,
+          "level": "warning",
+          "message": {
+            "text": "Open redirect via 'url' - Server redirects to an arbitrary external URL supplied in the parameter"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/redir?url"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-201A54FBAF"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "medium",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "HTTP 302 Location echoes canary"
+            ]
+          }
+        },
+        {
+          "ruleId": "API-DOC-001",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "OpenAPI specification publicly accessible - 4 operations documented; 3 declare no security requirement"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/openapi.json"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-C317B05B23"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "GET /openapi.json returned a valid OpenAPI document"
+            ]
+          }
+        },
+        {
+          "ruleId": "API-GQL-001",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "GraphQL introspection enabled - Introspection query succeeded without authentication"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/graphql"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-5B6823C3A4"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "__schema query returned schema data"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Missing Clickjacking protection - Neither X-Frame-Options nor CSP frame-ancestors present"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Clickjacking protection"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-51F18EF0A9"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "Neither X-Frame-Options nor CSP frame-ancestors present"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Missing Content-Security-Policy - No Content-Security-Policy header"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Content-Security-Policy"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-33F140DB32"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "No Content-Security-Policy header"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Missing X-Content-Type-Options - X-Content-Type-Options: nosniff is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "X-Content-Type-Options"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-30C1FA3AD2"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "X-Content-Type-Options: nosniff is missing"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-JS-003",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "Source map publicly accessible - sourceMappingURL resolves with HTTP 200"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/app.js.map"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-BD0D73A69A"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "HEAD http://127.0.0.1:37471/app.js.map -> 200"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-INFO-001",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Version disclosed in server - server: Apache/2.4.49 (Unix) PHP/7.4.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "server"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-9FBEFEB224"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "server header contains a version"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-INFO-001",
+          "ruleIndex": 6,
+          "level": "note",
+          "message": {
+            "text": "Version disclosed in x-powered-by - x-powered-by: PHP/7.4.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "x-powered-by"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-A152577788"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "x-powered-by header contains a version"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-JS-002",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "Possible AWS access key id in client script - Secret-like pattern matched. Value redacted and not used or validated."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/app.js:3"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-1FF203AB42"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "high",
+            "verification": "heuristic indicator; requires manual or lab verification",
+            "evidence": [
+              "AWS access key id pattern at line 3"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-SQLI-001",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "SQL error message triggered via 'id' - A trailing single quote produced a database error signature on two repeated probes; the baseline and a benign control did not. This is an error-based injection signal, not proof that data can be extracted."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/item?id"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-C15751F3E8"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "high",
+            "verification": "heuristic indicator; requires manual or lab verification",
+            "evidence": [
+              "Baseline response contains no SQL error signature",
+              "Benign control value contains no SQL error signature",
+              "error signature on repeated quote probe 1: You have an error in your SQL syntax",
+              "error signature on repeated quote probe 2: You have an error in your SQL syntax"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-JS-001",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "DOM sink .innerHTML = near URL-derived source - A dangerous sink appears near a browser-controlled source. Hypothesis only: data flow not proven."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/app.js:2"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-86A1199772"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "low",
+            "severity": "medium",
+            "verification": "heuristic indicator; requires manual or lab verification",
+            "evidence": [
+              ".innerHTML = location.hash"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-XSS-001",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "Unencoded reflection of parameter 'name' - HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/greet?name"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-9E1DF80C8B"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "medium",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "canary <apxcd599b49> reflected unencoded",
+              "canary <apx8d4b5afe> reflected unencoded"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-XSS-001",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "Unencoded reflection of parameter 'q' - HTML metacharacters from the request are reflected without encoding in a text/html response. This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/search?q"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-A5FA5AABC7"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "medium",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "canary <apx3135fe88> reflected unencoded",
+              "canary <apxbb7b4cf9> reflected unencoded"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-METH-001",
+          "ruleIndex": 10,
+          "level": "note",
+          "message": {
+            "text": "Methods advertised: TRACE, PUT, DELETE - Allow: GET, POST, HEAD, OPTIONS, TRACE, PUT, DELETE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "TRACE,PUT,DELETE"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-6CE2B89DDC"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "low",
+            "severity": "low",
+            "verification": "heuristic indicator; requires manual or lab verification",
+            "evidence": [
+              "OPTIONS response"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Missing Referrer-Policy - Referrer-Policy header missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:37471"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Referrer-Policy"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-54F254C16C"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "Referrer-Policy header missing"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "scanId": "96144ef03603",
+        "target": "http://127.0.0.1:37471",
+        "notice": "This report lists observations from the tests that were actually executed (see coverage). Absence of findings does not mean the target is secure. POTENTIAL findings require manual review."
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: apex-lab-server-banner-apache-2449
+info:
+  name: APEX lab - Apache 2.4.49 version banner
+  author: apex
+  severity: info
+  description: Reads the Server header and reports an Apache/2.4.49 banner (version disclosure only; no exploit request).
+  tags: tech,apex
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "Apache/2.4.49"

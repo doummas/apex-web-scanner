@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "APEX",
+          "version": "0.11.0",
+          "informationUri": "https://example.invalid/apex",
+          "rules": []
+        }
+      },
+      "results": [],
+      "properties": {
+        "scanId": "10fdfcaa05e0",
+        "target": "http://127.0.0.1:33189",
+        "notice": "This report lists observations from the tests that were actually executed (see coverage). Absence of findings does not mean the target is secure. POTENTIAL findings require manual review."
+      }
+    }
+  ]
+}
