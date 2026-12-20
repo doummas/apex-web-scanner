@@ -408,7 +408,7 @@ def select_modules(profile: str, engine: Engine | None, ctx_ref: dict, extra: li
 
 async def run_scan(target: str, scope: Scope, profile: str = "web", options: dict | None = None, engine: Engine | None = None, scan_id: str | None = None,
                    transport: httpx.AsyncBaseTransport | None = None, resume: bool = False, project_id: int | None = None,
-                   modules: list[str] | None = None, manifest: dict | None = None) -> dict:
+                   modules: list[str] | None = None, manifest: dict | None = None, tenant_id: str | None = None) -> dict:
     """Run a scan.  `modules` (scan-as-code) selects an explicit module list; `profile` is then only a label."""
     catalogue.load()
     options = dict(options or {})
@@ -437,7 +437,7 @@ async def run_scan(target: str, scope: Scope, profile: str = "web", options: dic
         if modules is None and (prev.get("config") or {}).get("modules"):
             modules = prev["config"]["modules"]
     else:
-        store.create_scan(engine, scan_id, target, profile, scope.model_dump_json(), {"options": {k: v for k, v in options.items() if k not in ("resolver", "identities")}, "profile": profile, "modules": modules, "crawl_profile": crawl_base}, __version__, project_id)
+        store.create_scan(engine, scan_id, target, profile, scope.model_dump_json(), {"options": {k: v for k, v in options.items() if k not in ("resolver", "identities")}, "profile": profile, "modules": modules, "crawl_profile": crawl_base}, __version__, project_id, tenant_id)
         if manifest is not None:
             from .scanascode import manifest as _mf
             _mf.save(engine, scan_id, manifest)
