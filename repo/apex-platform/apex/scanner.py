@@ -1,6 +1,6 @@
 """Scan assembly: profiles -> modules -> orchestrator -> persistence."""
 from __future__ import annotations
-import asyncio, ipaddress, json, logging, time, uuid
+import asyncio, ipaddress, json, logging, random, time, uuid
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -79,10 +79,24 @@ def build_providers(opts: dict) -> list:
     return provs
 
 
-async def _ensure_root(ctx: ScanContext):
-    if ctx.shared.get("root") is None:
-        ctx.shared["root"] = await ctx.client.get(ctx.target, follow=True)
-    return ctx.shared["root"]
+async def _ensure_root(ctx: ScanContext, attempts: int = 3):
+    if ctx.shared.get("root") is not None:
+        return ctx.shared["root"]
+    last: Exception | None = None
+    for attempt in range(max(1, attempts)):
+        try:
+            r = await ctx.client.get(ctx.target, follow=True)
+            ctx.shared["root"] = r
+            return r
+        except (httpx.TransportError, httpx.TimeoutException) as e:
+            # Bounded recovery for transient transport failures only.
+            last = e
+            await asyncio.sleep(min(0.5 * (2 ** attempt), 1.0) * (0.5 + random.random()))
+        except Exception:
+            raise
+    err = last if last is not None else Exception("root request failed")
+    ctx.shared["root_error"] = f"{type(err).__name__}: {err}"
+    raise err
 
 
 # ------------------------------------------------------------------ modules
