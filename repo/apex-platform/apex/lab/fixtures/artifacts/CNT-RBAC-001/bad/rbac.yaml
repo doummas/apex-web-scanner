@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: everyone-admin}
+roleRef: {kind: ClusterRole, name: cluster-admin}
+subjects:
+- {kind: Group, name: 'system:authenticated'}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: too-much}
+rules:
+- {apiGroups: ['*'], resources: ['*'], verbs: ['*']}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: reader, namespace: a}
+rules:
+- {apiGroups: [''], resources: ['secrets'], verbs: ['get','list']}
+- {apiGroups: [''], resources: ['roles'], verbs: ['escalate']}

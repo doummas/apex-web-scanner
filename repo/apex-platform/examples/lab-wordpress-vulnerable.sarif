@@ -1,0 +1,943 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "APEX",
+          "version": "0.11.0",
+          "informationUri": "https://example.invalid/apex",
+          "rules": [
+            {
+              "id": "WEB-COOKIE-001",
+              "name": "Cookie attribute weakness",
+              "shortDescription": {
+                "text": "Cookie attribute weakness"
+              },
+              "fullDescription": {
+                "text": "Parse Set-Cookie for Secure (https), HttpOnly, SameSite"
+              },
+              "help": {
+                "text": "Set Secure; HttpOnly; SameSite=Lax/Strict on session cookies"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-614",
+                  "CWE-1004",
+                  "CWE-1275",
+                  "WSTG-SESS-02"
+                ]
+              }
+            },
+            {
+              "id": "WEB-CORS-001",
+              "name": "Permissive CORS with credentials",
+              "shortDescription": {
+                "text": "Permissive CORS with credentials"
+              },
+              "fullDescription": {
+                "text": "Send two distinct unrelated Origin values; flag reflection with Access-Control-Allow-Credentials: true"
+              },
+              "help": {
+                "text": "Use a strict origin allowlist; never reflect arbitrary origins with credentials"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-942",
+                  "WSTG-CLNT-07"
+                ]
+              }
+            },
+            {
+              "id": "WEB-HDR-001",
+              "name": "Missing security response headers",
+              "shortDescription": {
+                "text": "Missing security response headers"
+              },
+              "fullDescription": {
+                "text": "Inspect CSP, HSTS (HTTPS only), X-Content-Type-Options, clickjacking protection, Referrer-Policy"
+              },
+              "help": {
+                "text": "Add the missing headers at the application or reverse proxy"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-693",
+                  "CWE-1021",
+                  "WSTG-CONF-07",
+                  "WSTG-CLNT-09"
+                ]
+              }
+            },
+            {
+              "id": "WEB-INFO-001",
+              "name": "Server/technology version disclosure",
+              "shortDescription": {
+                "text": "Server/technology version disclosure"
+              },
+              "fullDescription": {
+                "text": "Server/X-Powered-By headers containing versions"
+              },
+              "help": {
+                "text": "Suppress version banners"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-200",
+                  "WSTG-INFO-02"
+                ]
+              }
+            },
+            {
+              "id": "WEB-METH-001",
+              "name": "Risky HTTP methods advertised",
+              "shortDescription": {
+                "text": "Risky HTTP methods advertised"
+              },
+              "fullDescription": {
+                "text": "OPTIONS and read Allow header for TRACE/PUT/DELETE/CONNECT"
+              },
+              "help": {
+                "text": "Disable unneeded methods"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-749",
+                  "WSTG-CONF-06"
+                ]
+              }
+            },
+            {
+              "id": "WP-CFG-001",
+              "name": "XML-RPC endpoint reachable",
+              "shortDescription": {
+                "text": "XML-RPC endpoint reachable"
+              },
+              "fullDescription": {
+                "text": "GET xmlrpc.php and match canonical response"
+              },
+              "help": {
+                "text": "Disable XML-RPC if not required by the site (Jetpack, mobile apps)"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-1188"
+                ]
+              }
+            },
+            {
+              "id": "WP-CFG-002",
+              "name": "WordPress debug log exposure indicator",
+              "shortDescription": {
+                "text": "WordPress debug log exposure indicator"
+              },
+              "fullDescription": {
+                "text": "HEAD wp-content/debug.log with soft-404 baseline"
+              },
+              "help": {
+                "text": "Disable WP_DEBUG_LOG or move log outside web root"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-532",
+                  "CWE-538"
+                ]
+              }
+            },
+            {
+              "id": "WP-CFG-003",
+              "name": "Configuration backup / database export exposure indicator",
+              "shortDescription": {
+                "text": "Configuration backup / database export exposure indicator"
+              },
+              "fullDescription": {
+                "text": "HEAD for fixed backup names of wp-config and common exports"
+              },
+              "help": {
+                "text": "Remove backups from web root"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-538"
+                ]
+              }
+            },
+            {
+              "id": "WP-CFG-004",
+              "name": "Directory listing enabled",
+              "shortDescription": {
+                "text": "Directory listing enabled"
+              },
+              "fullDescription": {
+                "text": "GET wp-content/uploads/ and match index signature"
+              },
+              "help": {
+                "text": "Disable autoindex"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-548"
+                ]
+              }
+            },
+            {
+              "id": "WP-CFG-005",
+              "name": "Default files expose version (readme.html)",
+              "shortDescription": {
+                "text": "Default files expose version (readme.html)"
+              },
+              "fullDescription": {
+                "text": "GET readme.html and parse"
+              },
+              "help": {
+                "text": "Remove readme.html"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-200"
+                ]
+              }
+            },
+            {
+              "id": "WP-CORE-001",
+              "name": "WordPress core version vulnerable or outdated",
+              "shortDescription": {
+                "text": "WordPress core version vulnerable or outdated"
+              },
+              "fullDescription": {
+                "text": "Version evidence from multiple sources matched to advisory ranges"
+              },
+              "help": {
+                "text": "Update WordPress core"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-1104"
+                ]
+              }
+            },
+            {
+              "id": "WP-DET-001",
+              "name": "WordPress installation detected",
+              "shortDescription": {
+                "text": "WordPress installation detected"
+              },
+              "fullDescription": {
+                "text": "Multiple independent signals required"
+              },
+              "help": {
+                "text": "Keep WordPress core, plugins and themes updated; no remediation is required for being detected."
+              },
+              "properties": {
+                "tags": []
+              }
+            },
+            {
+              "id": "WP-PLG-001",
+              "name": "Plugin with known vulnerability",
+              "shortDescription": {
+                "text": "Plugin with known vulnerability"
+              },
+              "fullDescription": {
+                "text": "Plugin identified with >=2 references or readme, version matched to advisory ranges"
+              },
+              "help": {
+                "text": "Update or remove the plugin"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-1104"
+                ]
+              }
+            },
+            {
+              "id": "WP-REST-001",
+              "name": "REST API route inventory / custom namespaces",
+              "shortDescription": {
+                "text": "REST API route inventory / custom namespaces"
+              },
+              "fullDescription": {
+                "text": "GET /wp-json/ and parse namespaces/routes; no user enumeration"
+              },
+              "help": {
+                "text": "Review permission_callback on custom routes"
+              },
+              "properties": {
+                "tags": [
+                  "API9:2023"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "WEB-CORS-001",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Arbitrary origin reflected with credentials - 2/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-9B8C838BE1"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "high",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "Origin https://apex-probe-a.invalid reflected with credentials",
+              "Origin https://apex-probe-b.invalid reflected with credentials"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CFG-003",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "Possible backup/export exposed: /wp-config.php.bak - Metadata indicates a non-HTML resource at a common backup path. Never downloaded."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/wp-config.php.bak"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-5A1D7FB5C7"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "high",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "HEAD /wp-config.php.bak -> 200",
+              "1-byte range request -> 200"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-COOKIE-001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Cookie 'sessionid': missing HttpOnly, missing SameSite - Set-Cookie for sessionid missing HttpOnly, missing SameSite"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sessionid"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-2C058DECF8"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "medium",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "Set-Cookie header"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CFG-002",
+          "ruleIndex": 6,
+          "level": "warning",
+          "message": {
+            "text": "debug.log appears publicly accessible - Metadata requests indicate a non-HTML debug.log is served. Content not downloaded."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/wp-content/debug.log"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-9800489471"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "medium",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "HEAD /wp-content/debug.log -> 200",
+              "1-byte range request -> 200"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CFG-004",
+          "ruleIndex": 8,
+          "level": "warning",
+          "message": {
+            "text": "Directory listing enabled on uploads - Autoindex page returned"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/wp-content/uploads/"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-069FE7BF8D"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "medium",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "GET /wp-content/uploads/ shows index"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Missing Clickjacking protection - Neither X-Frame-Options nor CSP frame-ancestors present"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Clickjacking protection"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-A2BA3613E3"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "Neither X-Frame-Options nor CSP frame-ancestors present"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Missing Content-Security-Policy - No Content-Security-Policy header"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Content-Security-Policy"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-BDEE5FC057"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "No Content-Security-Policy header"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Missing X-Content-Type-Options - X-Content-Type-Options: nosniff is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "X-Content-Type-Options"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-EEE7151CC9"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "low",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "X-Content-Type-Options: nosniff is missing"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-INFO-001",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Version disclosed in server - server: Apache/2.4.49 (Unix) PHP/7.4.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "server"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-E8D9E3B987"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "server header contains a version"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-INFO-001",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "Version disclosed in x-powered-by - x-powered-by: PHP/7.4.3"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "x-powered-by"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-65F183CA67"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "x-powered-by header contains a version"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CFG-005",
+          "ruleIndex": 9,
+          "level": "note",
+          "message": {
+            "text": "readme.html discloses WordPress version - Default readme.html is publicly reachable and states a version"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/readme.html"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-20EC0E1B1C"
+          },
+          "properties": {
+            "state": "CONFIRMED",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "GET /readme.html -> 200"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-PLG-001",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "plugin apex-demo-gallery 1.2.0: affected-version match APEXLAB-PLG-0001 - Version-range correlation: version 1.2.0 (exact) is inside affected range, fixed in 1.4.0. This establishes that the identified version falls inside an advisory's affected range; it does not establish exploitability, configuration applicability, or that the vulnerability was triggered. Exploitability was not tested."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "apex-demo-gallery:APEXLAB-PLG-0001"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-630B5BF8AA"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "high",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "asset-ver=1.2.0",
+              "readme-stable-tag=1.2.0",
+              "APEXLAB-PLG-0001 (apex-lab): Synthetic unauthenticated action in APEX Demo Gallery (lab fixture)"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CORE-001",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "WordPress core 6.0.1: affected-version match APEXLAB-WPCORE-0001 - Version-range correlation: version 6.0.1 (exact) is inside affected range, fixed in 6.0.3. This establishes that the identified version falls inside an advisory's affected range; it does not establish exploitability, configuration applicability, or that the vulnerability was triggered. Exploitability was not tested."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "wordpress:APEXLAB-WPCORE-0001"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-B9BD7A3BD1"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "medium",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "generator-meta=6.0.1",
+              "core-asset-ver=6.0.1",
+              "rss-generator=6.0.1",
+              "readme-html=6.0.1",
+              "APEXLAB-WPCORE-0001 (apex-lab): Synthetic core issue (lab fixture)"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-METH-001",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "Methods advertised: TRACE, PUT, DELETE - Allow: GET, POST, HEAD, OPTIONS, TRACE, PUT, DELETE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "TRACE,PUT,DELETE"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-B09F1D6A3E"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "low",
+            "severity": "low",
+            "verification": "heuristic indicator; requires manual or lab verification",
+            "evidence": [
+              "OPTIONS response"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CORE-001",
+          "ruleIndex": 10,
+          "level": "note",
+          "message": {
+            "text": "WordPress 6.0.1 is behind current release 6.5.0 - Core update available. Older branches may still receive security backports; check the vendor release notes."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "core-update"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-9187E04A92"
+          },
+          "properties": {
+            "state": "POTENTIAL",
+            "confidence": "medium",
+            "severity": "low",
+            "verification": "two independent observations agree",
+            "evidence": [
+              "detected 6.0.1 (exact); latest 6.5.0"
+            ]
+          }
+        },
+        {
+          "ruleId": "WEB-HDR-001",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Missing Referrer-Policy - Referrer-Policy header missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "Referrer-Policy"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-7720566006"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "high",
+            "severity": "info",
+            "verification": "directly observable in a single response and repeatable",
+            "evidence": [
+              "Referrer-Policy header missing"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-CFG-001",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "XML-RPC endpoint reachable - xmlrpc.php responds with the canonical XML-RPC message. Availability alone is not a vulnerability; no authentication was attempted."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/xmlrpc.php"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-D5E3258F2C"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "medium",
+            "severity": "info",
+            "verification": "",
+            "evidence": [
+              "GET /xmlrpc.php"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-DET-001",
+          "ruleIndex": 11,
+          "level": "note",
+          "message": {
+            "text": "WordPress detected - 5 independent signals: generator-meta, asset-paths, rest-discovery-link, rest-index, login-form"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "wordpress"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-F2B5130F19"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "medium",
+            "severity": "info",
+            "verification": "",
+            "evidence": [
+              "generator-meta: meta generator names WordPress",
+              "asset-paths: wp-content/wp-includes asset paths",
+              "rest-discovery-link: api.w.org link relation",
+              "rest-index: REST index lists wp/v2 namespace",
+              "login-form: wp-login.php serves the WordPress login form"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-REST-001",
+          "ruleIndex": 13,
+          "level": "note",
+          "message": {
+            "text": "Custom REST route accepts POST: /apex-gallery/v1/items - Registered custom route with write methods. Remote testing cannot see its permission_callback; review source. Not invoked."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:42303"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/apex-gallery/v1/items"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-3E5C54359E"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "medium",
+            "severity": "info",
+            "verification": "",
+            "evidence": [
+              "listed in /wp-json/ index"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "scanId": "33b51c934025",
+        "target": "http://127.0.0.1:42303",
+        "notice": "This report lists observations from the tests that were actually executed (see coverage). Absence of findings does not mean the target is secure. POTENTIAL findings require manual review."
+      }
+    }
+  ]
+}

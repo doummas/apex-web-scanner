@@ -1,0 +1,31 @@
+{
+ "storageAccounts": [
+  {
+   "name": "st1",
+   "allowBlobPublicAccess": true,
+   "supportsHttpsTrafficOnly": true,
+   "minimumTlsVersion": "TLS1_2"
+  }
+ ],
+ "networkSecurityGroups": [
+  {
+   "name": "nsg",
+   "securityRules": [
+    {
+     "name": "rdp",
+     "direction": "Inbound",
+     "access": "Allow",
+     "sourceAddressPrefix": "*",
+     "destinationPortRange": "3389"
+    }
+   ]
+  }
+ ],
+ "keyVaults": [
+  {
+   "name": "kv1",
+   "enablePurgeProtection": false,
+   "enableSoftDelete": true
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "exported": "2026-06-01",
+ "SecurityGroups": [
+  {
+   "GroupId": "sg-1",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 22,
+     "ToPort": 22,
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Buckets": [
+  {
+   "Name": "b1",
+   "PublicAccessBlock": {},
+   "Encryption": null
+  }
+ ],
+ "CredentialReport": [
+  {
+   "user": "<root_account>",
+   "mfa_active": "false",
+   "access_key_1_active": "false"
+  }
+ ],
+ "Volumes": [
+  {
+   "VolumeId": "vol-1",
+   "Encrypted": false
+  }
+ ]
+}

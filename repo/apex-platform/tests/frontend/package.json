@@ -1,0 +1,13 @@
+{
+  "name": "apex-frontend-tests",
+  "private": true,
+  "version": "0.12.0",
+  "description": "Playwright UI validation for the APEX interface",
+  "type": "module",
+  "scripts": {
+    "test": "node --test ui.spec.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

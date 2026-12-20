@@ -1,0 +1,14 @@
+# NOT TESTED (no Docker in the development environment).
+# The lab servers bind to 127.0.0.1 inside their process and are therefore not exposed as compose services; run `apex lab serve` on the host.
+# The port is published on the host loopback only. Put your own authentication proxy in front before exposing it.
+services:
+  apex:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      APEX_API_TOKEN: "${APEX_API_TOKEN:-}"
+      APEX_WPSCAN_API_TOKEN: "${APEX_WPSCAN_API_TOKEN:-}"
+      APEX_NVD_API_KEY: "${APEX_NVD_API_KEY:-}"
+    volumes: ["apex-data:/data"]
+volumes:
+  apex-data: {}

@@ -1,0 +1,1 @@
+-rw-r-----. 1 root shadow 1200 Jan  1 10:00 /etc/shadow

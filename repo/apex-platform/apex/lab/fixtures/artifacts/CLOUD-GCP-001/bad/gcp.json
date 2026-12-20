@@ -1,0 +1,47 @@
+{
+ "exported": "2026-06-01",
+ "firewalls": [
+  {
+   "name": "fw1",
+   "sourceRanges": [
+    "0.0.0.0/0"
+   ],
+   "allowed": [
+    {
+     "IPProtocol": "tcp",
+     "ports": [
+      "22"
+     ]
+    }
+   ]
+  }
+ ],
+ "buckets": [
+  {
+   "name": "bk",
+   "iamBindings": [
+    {
+     "role": "roles/storage.objectViewer",
+     "members": [
+      "allUsers"
+     ]
+    }
+   ]
+  }
+ ],
+ "serviceAccountKeys": [
+  {
+   "serviceAccount": "sa@p.iam",
+   "keyType": "USER_MANAGED",
+   "validAfterTime": "2025-01-01T00:00:00Z"
+  }
+ ],
+ "projectIamBindings": [
+  {
+   "role": "roles/editor",
+   "members": [
+    "123-compute@developer.gserviceaccount.com"
+   ]
+  }
+ ]
+}

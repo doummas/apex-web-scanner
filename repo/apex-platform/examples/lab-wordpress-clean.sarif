@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "APEX",
+          "version": "0.11.0",
+          "informationUri": "https://example.invalid/apex",
+          "rules": [
+            {
+              "id": "WP-DET-001",
+              "name": "WordPress installation detected",
+              "shortDescription": {
+                "text": "WordPress installation detected"
+              },
+              "fullDescription": {
+                "text": "Multiple independent signals required"
+              },
+              "help": {
+                "text": "Keep WordPress core, plugins and themes updated; no remediation is required for being detected."
+              },
+              "properties": {
+                "tags": []
+              }
+            },
+            {
+              "id": "WP-REST-001",
+              "name": "REST API route inventory / custom namespaces",
+              "shortDescription": {
+                "text": "REST API route inventory / custom namespaces"
+              },
+              "fullDescription": {
+                "text": "GET /wp-json/ and parse namespaces/routes; no user enumeration"
+              },
+              "help": {
+                "text": "Review permission_callback on custom routes"
+              },
+              "properties": {
+                "tags": [
+                  "API9:2023"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "WP-DET-001",
+          "ruleIndex": 0,
+          "level": "note",
+          "message": {
+            "text": "WordPress detected - 5 independent signals: generator-meta, asset-paths, rest-discovery-link, rest-index, login-form"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:46411"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "wordpress"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-DF37033FC8"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "medium",
+            "severity": "info",
+            "verification": "",
+            "evidence": [
+              "generator-meta: meta generator names WordPress",
+              "asset-paths: wp-content/wp-includes asset paths",
+              "rest-discovery-link: api.w.org link relation",
+              "rest-index: REST index lists wp/v2 namespace",
+              "login-form: wp-login.php serves the WordPress login form"
+            ]
+          }
+        },
+        {
+          "ruleId": "WP-REST-001",
+          "ruleIndex": 1,
+          "level": "note",
+          "message": {
+            "text": "Custom REST route accepts POST: /apex-gallery/v1/items - Registered custom route with write methods. Remote testing cannot see its permission_callback; review source. Not invoked."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "http://127.0.0.1:46411"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/apex-gallery/v1/items"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "apexFingerprint/v1": "APX-AA40B72707"
+          },
+          "properties": {
+            "state": "INFORMATIONAL",
+            "confidence": "medium",
+            "severity": "info",
+            "verification": "",
+            "evidence": [
+              "listed in /wp-json/ index"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "scanId": "1879a93b3768",
+        "target": "http://127.0.0.1:46411",
+        "notice": "This report lists observations from the tests that were actually executed (see coverage). Absence of findings does not mean the target is secure. POTENTIAL findings require manual review."
+      }
+    }
+  ]
+}

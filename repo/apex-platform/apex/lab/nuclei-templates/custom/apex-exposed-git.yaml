@@ -1,0 +1,20 @@
+id: apex-lab-exposed-git-head
+info:
+  name: APEX lab - exposed .git/HEAD
+  author: apex
+  severity: medium
+  description: Detects a reachable .git/HEAD ref line. Only the ref line is matched; no repository content is retrieved.
+  tags: exposure,git,apex
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/HEAD"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: regex
+        part: body
+        regex:
+          - "^ref: refs/heads/[A-Za-z0-9_./-]+"

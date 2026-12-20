@@ -1,0 +1,4 @@
+PermitRootLogin yes
+PermitEmptyPasswords yes
+Protocol 1
+MaxAuthTries 3

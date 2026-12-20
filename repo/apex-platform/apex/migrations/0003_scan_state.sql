@@ -1,0 +1,2 @@
+ALTER TABLE scans ADD COLUMN state_json TEXT DEFAULT '{}';
+ALTER TABLE scans ADD COLUMN cancel_requested INTEGER DEFAULT 0

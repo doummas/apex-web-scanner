@@ -1,0 +1,24 @@
+{
+ "exported": "2026-06-01",
+ "domain": {
+  "min_pwd_length": 6,
+  "lockout_threshold": 0,
+  "krbtgt_pwd_last_set": "2022-01-01"
+ },
+ "users": [
+  {
+   "sam": "svc1",
+   "userAccountControl": 4194336,
+   "adminCount": 1,
+   "servicePrincipalNames": [
+    "MSSQLSvc/db:1433"
+   ]
+  }
+ ],
+ "computers": [
+  {
+   "name": "APP01$",
+   "userAccountControl": 524288
+  }
+ ]
+}

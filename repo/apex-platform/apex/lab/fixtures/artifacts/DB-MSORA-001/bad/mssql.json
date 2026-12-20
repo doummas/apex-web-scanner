@@ -1,0 +1,13 @@
+{
+ "sp_configure": {
+  "xp_cmdshell": 1
+ },
+ "logins": [
+  {
+   "name": "sa",
+   "is_disabled": false
+  }
+ ],
+ "authentication_mode": "mixed",
+ "tls_force_encryption": false
+}

@@ -1,0 +1,14 @@
+{
+ "sp_configure": {
+  "xp_cmdshell": 0,
+  "clr strict security": 1
+ },
+ "logins": [
+  {
+   "name": "sa",
+   "is_disabled": true
+  }
+ ],
+ "authentication_mode": "windows",
+ "tls_force_encryption": true
+}

@@ -1,0 +1,22 @@
+{
+ "exported": "2026-06-01",
+ "securityDefaultsEnabled": false,
+ "conditionalAccessPolicies": [],
+ "appRegistrations": [
+  {
+   "displayName": "App",
+   "passwordCredentials": [
+    {
+     "startDateTime": "2023-01-01",
+     "endDateTime": "2024-01-01"
+    }
+   ],
+   "web": {
+    "redirectUris": [
+     "http://app.example.net/cb",
+     "https://*.example.net/cb"
+    ]
+   }
+  }
+ ]
+}

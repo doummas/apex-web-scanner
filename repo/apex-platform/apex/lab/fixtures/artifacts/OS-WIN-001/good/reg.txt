@@ -1,0 +1,2 @@
+"SMB1"=dword:00000000
+"EnableFirewall"=dword:00000001

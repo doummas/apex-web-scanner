@@ -1,0 +1,1 @@
+-rw------- 1 root root 1048576 Jan 1 10:00 /var/backups/db.tar.gz

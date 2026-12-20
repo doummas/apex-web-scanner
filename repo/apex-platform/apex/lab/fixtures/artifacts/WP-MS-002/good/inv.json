@@ -1,0 +1,18 @@
+{
+ "schema": "apex-wp-diagnostic/1",
+ "core": {
+  "version": "6.5"
+ },
+ "php": {
+  "version": "8.2.1"
+ },
+ "plugins": [],
+ "themes": [],
+ "config": {},
+ "multisite_details": {
+  "is_multisite": true,
+  "super_admin_count": 1,
+  "registration": "none",
+  "upload_plugins_menu": false
+ }
+}

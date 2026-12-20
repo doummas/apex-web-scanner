@@ -1,0 +1,2837 @@
+[
+  {
+    "template": "technical",
+    "name": "Complete technical security assessment",
+    "findings_included": 19,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": true,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "executive",
+    "name": "Executive summary",
+    "findings_included": 19,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "finding",
+    "name": "Individual finding dossier",
+    "findings_included": 1,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "bug_bounty",
+    "name": "Bug bounty submission",
+    "findings_included": 19,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "web_application",
+    "name": "Web application security assessment",
+    "findings_included": 19,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "api_security",
+    "name": "API security assessment",
+    "findings_included": 2,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "wordpress",
+    "name": "WordPress security assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "network",
+    "name": "Network and infrastructure assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "dns_email",
+    "name": "DNS, domain and email security assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "cloud",
+    "name": "Cloud security posture assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "container",
+    "name": "Container and Kubernetes security assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "source_audit",
+    "name": "Source code audit",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "supply_chain",
+    "name": "Software supply-chain assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "mobile",
+    "name": "Mobile application assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "identity",
+    "name": "Identity and access management assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "ai_llm",
+    "name": "AI and LLM security assessment",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "edge_research",
+    "name": "Edge-case and business-logic research",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "research",
+    "name": "Vulnerability research",
+    "findings_included": 0,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "remediation_plan",
+    "name": "Remediation planning",
+    "findings_included": 18,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "retest_comparison",
+    "name": "Retest and historical comparison",
+    "findings_included": 19,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": true,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  },
+  {
+    "template": "coverage",
+    "name": "Coverage and limitations",
+    "findings_included": 19,
+    "quality_passed": true,
+    "quality_errors": 0,
+    "sections": [
+      {
+        "id": "summary",
+        "title": "Assessment summary",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "narrative",
+        "title": "Evidence-based assessment narrative",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "scope",
+        "title": "Scope and authorization",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "methodology",
+        "title": "Methodology and provenance",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "findings",
+        "title": "Vulnerability findings",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "dossiers",
+        "title": "Finding dossiers",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "verification",
+        "title": "Verification",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "root_cause",
+        "title": "Root cause",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "remediation",
+        "title": "Remediation",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "technologies",
+        "title": "Technology inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "assets",
+        "title": "Asset inventory",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "application",
+        "title": "Application architecture and sitemap",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "wordpress",
+        "title": "WordPress inventory",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "source",
+        "title": "Source code intelligence",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "timeline",
+        "title": "Discovery timeline",
+        "included": false,
+        "available": true
+      },
+      {
+        "id": "coverage",
+        "title": "Coverage",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "limitations",
+        "title": "Limitations",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "comparison",
+        "title": "Historical comparison",
+        "included": false,
+        "available": false
+      },
+      {
+        "id": "quality",
+        "title": "Report quality",
+        "included": true,
+        "available": true
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "included": false,
+        "available": false
+      }
+    ]
+  }
+]

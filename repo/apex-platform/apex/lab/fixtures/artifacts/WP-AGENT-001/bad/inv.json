@@ -1,0 +1,23 @@
+{
+ "schema": "apex-wp-diagnostic/1",
+ "core": {
+  "version": "6.5"
+ },
+ "php": {
+  "version": "7.4.33"
+ },
+ "plugins": [
+  {
+   "slug": "vuln-plugin",
+   "name": "V",
+   "version": "1.0.0",
+   "active": true
+  }
+ ],
+ "themes": [],
+ "config": {
+  "wp_debug": true,
+  "wp_debug_display": true,
+  "disallow_file_edit": false
+ }
+}

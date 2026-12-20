@@ -1,0 +1,22 @@
+{
+ "exported": "2026-06-01",
+ "domain": {
+  "min_pwd_length": 14,
+  "lockout_threshold": 5,
+  "pwd_complexity": true,
+  "krbtgt_pwd_last_set": "2026-03-01"
+ },
+ "users": [
+  {
+   "sam": "alice",
+   "userAccountControl": 512
+  }
+ ],
+ "computers": [
+  {
+   "name": "DC01$",
+   "userAccountControl": 532480,
+   "is_domain_controller": true
+  }
+ ]
+}
