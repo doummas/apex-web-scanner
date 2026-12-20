@@ -20,9 +20,10 @@ Read first: [docs/LIMITATIONS_AND_COVERAGE.md](docs/LIMITATIONS_AND_COVERAGE.md)
 Requires Python 3.11 or newer (developed on 3.14).
 
 ```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
-cp .env.example .env     # optional
+python -m venv .venv
+source .venv/bin/activate       
+pip install -e ".[dev,pdf]"
+
 ```
 
 ## Quick start (local lab, safe)
