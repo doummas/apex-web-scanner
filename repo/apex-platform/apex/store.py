@@ -9,10 +9,15 @@ from .core.graph import AssetGraph
 from .core.registry import TestRun
 
 
-def create_scan(engine: Engine, scan_id: str, target: str, profile: str, scope_json: str, config: dict, tool_version: str, project_id: int | None = None) -> None:
+def create_scan(engine: Engine, scan_id: str, target: str, profile: str, scope_json: str, config: dict, tool_version: str, project_id: int | None = None, tenant_id: str | None = None) -> None:
+    if tenant_id is None and project_id is not None:
+        # Derive tenancy from the owning project so authenticated scans are always
+        # tenant-attributable for object-level authorization checks.
+        with engine.connect() as c:
+            tenant_id = c.execute(text("SELECT tenant_id FROM projects WHERE id=:p"), {"p": project_id}).scalar()
     with engine.begin() as c:
-        c.execute(text("INSERT INTO scans(id,project_id,target,profile,status,config_json,scope_json,started_at,tool_version,state_json) VALUES (:i,:p,:t,:pr,'running',:c,:s,:n,:v,'{}')"),
-                  {"i": scan_id, "p": project_id, "t": target, "pr": profile, "c": json.dumps(config, default=str), "s": scope_json, "n": time.time(), "v": tool_version})
+        c.execute(text("INSERT INTO scans(id,project_id,tenant_id,target,profile,status,config_json,scope_json,started_at,tool_version,state_json) VALUES (:i,:p,:ti,:t,:pr,'running',:c,:s,:n,:v,'{}')"),
+                  {"i": scan_id, "p": project_id, "ti": tenant_id, "t": target, "pr": profile, "c": json.dumps(config, default=str), "s": scope_json, "n": time.time(), "v": tool_version})
 
 
 def finish_scan(engine: Engine, scan_id: str, status: str, error: str | None = None) -> None:
