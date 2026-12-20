@@ -177,7 +177,7 @@ const NAV = [
   { label: "Overview", items: [{ id: "dashboard", label: "Dashboard", icon: "dashboard", href: "#/dashboard" }, { id: "scans", label: "Scans", icon: "scan", href: "#/scans" }] },
   { label: "Reconnaissance", items: [{ id: "new", label: "New scan", icon: "plus", href: "#/scans/new" }, { id: "builder", label: "Scan builder", icon: "code", href: "#/builder" }, { id: "surface", label: "Attack surface", icon: "radar", href: "#/surface" }] },
   { label: "Assessment", items: [{ id: "findings", label: "Findings", icon: "findings", href: "#/findings" }, { id: "coverage", label: "Coverage", icon: "coverage", href: "#/coverage" }, { id: "wordpress", label: "WordPress", icon: "wordpress", href: "#/wordpress" }] },
-  { label: "Intelligence", items: [{ id: "source", label: "Source intelligence", icon: "source", href: "#/source" }, { id: "research", label: "Research", icon: "research", href: "#/research" }] },
+  { label: "Intelligence", items: [{ id: "vpi", label: "Vulnerability intelligence", icon: "radar", href: "#/vpi" }, { id: "source", label: "Source intelligence", icon: "source", href: "#/source" }, { id: "research", label: "Research", icon: "research", href: "#/research" }] },
   { label: "Reporting", items: [{ id: "reports", label: "Reports", icon: "reports", href: "#/reports" }] },
   { label: "System", items: [{ id: "modules", label: "Module control", icon: "layers", href: "#/modules" }, { id: "registry", label: "Test registry", icon: "registry", href: "#/registry" }, { id: "settings", label: "Settings", icon: "settings", href: "#/settings" }] }
 ];
@@ -294,6 +294,7 @@ async function renderRoute() {
     else if (parts[0] === "coverage") await renderCoveragePage(parts[1]);
     else if (parts[0] === "wordpress") await renderWordPressPage(parts[1]);
     else if (parts[0] === "source") await renderSourcePage(parts[1]);
+    else if (parts[0] === "vpi") { if (window.renderVpi) await window.renderVpi(); else main.innerHTML = errorState("Vulnerability intelligence module did not load."); }
     else if (parts[0] === "research") await renderResearch();
     else if (parts[0] === "reports") await renderReports(parts[1]);
     else if (parts[0] === "builder") { if (window.renderScanBuilder) await window.renderScanBuilder(main, { pageHead, toast, icon, stat }); else main.innerHTML = errorState("Scan builder module did not load."); }
@@ -308,7 +309,7 @@ async function renderRoute() {
   }
 }
 function titleFor(parts) {
-  const map = { dashboard: "Dashboard", scans: "Scans", findings: "Findings", surface: "Attack surface", coverage: "Coverage", wordpress: "WordPress", source: "Source intelligence", research: "Research", reports: "Reports", modules: "Module control", builder: "Scan builder", registry: "Test registry", settings: "Settings" };
+  const map = { dashboard: "Dashboard", scans: "Scans", findings: "Findings", surface: "Attack surface", coverage: "Coverage", wordpress: "WordPress", vpi: "Vulnerability intelligence", source: "Source intelligence", research: "Research", reports: "Reports", modules: "Module control", builder: "Scan builder", registry: "Test registry", settings: "Settings" };
   if (parts[0] === "scans" && parts[1] === "new") return "New scan";
   return map[parts[0]] || "APEX";
 }

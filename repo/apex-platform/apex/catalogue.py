@@ -269,6 +269,15 @@ def _load_all() -> None:
           fp="Candidate counts are never labelled confirmed vulnerabilities; the dashboard reports both separately", rem="Use metrics to prioritise review, not as proof of impact",
           assets=("source_file",), ver="Metrics describe stored APEX records only and never verify any candidate", lim="Metrics describe APEX's own records, not the security of the target")
 
+    # ---------------- Vulnerability Pattern Intelligence ----------------
+    _impl("VPI-CASE-001", "VPI active-rule evaluation on bounded observation bundles", "vpi", "pattern-intelligence",
+          cwe=["CWE-693"], mode=Mode.READ_ONLY, policy=P(can_confirm=False),
+          detect="Evaluate active, human-approved versioned VPI rules against safe observation bundles supplied by the scan or by api_authz observations",
+          fp="A match needs analyst review: the observation bundle may be stale or a compensating control may exist outside it",
+          rem="Review the linked VPI pattern and rule version, confirm the observation context, and apply the rule remediation",
+          assets=("webapp",), ver="Matches stay POTENTIAL through the central verification gate; rule review is separate from finding verification",
+          lim="Rules only evaluate supplied observations. VPI does not send its own network requests or run denial-of-service tests")
+
     from .catalogue_ext import load_ext
     load_ext()
 

@@ -1,0 +1,63 @@
+{
+  "schema": "apex.vpi.sample/v1",
+  "synthetic": true,
+  "notice": "Synthetic records for offline VPI tests and demonstrations. CVE identifiers use the reserved 2099 year and do not describe real products. No real person, vendor or program is referenced.",
+  "records": [
+    {
+      "source_id": "sample", "external_id": "SYN-H1-001", "cve_id": null,
+      "title": "Viewer role could delete orders through the API while the UI hid the action",
+      "summary": "A public disclosed-report sample describes a UI/API permission mismatch: the delete action is hidden for viewers in the UI, but the API accepts DELETE /api/orders/{id} for the same viewer role. CWE-863. Affected component: orders API. Impact: unauthorized modification. Remediation: enforce the same authorization check in the API.",
+      "disclosure_date": "2026-11-28", "cwe": ["CWE-863"], "products": ["synthetic-orders-app"], "references": ["https://example.invalid/synthetic/SYN-H1-001"],
+      "evidence_level": "research_hypothesis", "severity": "high", "synthetic": true,
+      "raw": {"synthetic": true, "report_type": "disclosed-report"}
+    },
+    {
+      "source_id": "sample", "external_id": "SYN-CVE-001", "cve_id": "CVE-2099-0001",
+      "title": "Synthetic tenant isolation defect in object lookup API",
+      "summary": "A synthetic CVE record describes cross-tenant access in an object lookup API. The lookup uses a client-supplied object identifier without binding the query to the authenticated tenant. CWE-639, CWE-284. Affected products: synthetic-tenant-api. Impact: read access to another tenant's objects. Remediation: scope every query by tenant and check object ownership.",
+      "disclosure_date": "2026-11-30", "cwe": ["CWE-639", "CWE-284"], "products": ["synthetic-tenant-api"], "references": ["https://example.invalid/synthetic/CVE-2099-0001"],
+      "evidence_level": "confirmed_vulnerability", "severity": "critical", "cvss": 8.6, "official": true, "synthetic": true,
+      "raw": {"synthetic": true, "record_type": "cve"}
+    },
+    {
+      "source_id": "sample", "external_id": "SYN-CVE-002", "cve_id": "CVE-2099-0002",
+      "title": "Synthetic SSRF allowlist bypass through IPv4-mapped IPv6 loopback address",
+      "summary": "A synthetic CVE record describes SSRF allowlist bypass. The URL validator accepts a public hostname, but the resolver returns an IPv4-mapped IPv6 address for 127.0.0.1. IPv6 normalization is not applied before the restriction check. CWE-918. Affected products: synthetic-url-fetcher. Impact: requests to loopback services. Remediation: canonicalize IPv6 and validate embedded IPv4 addresses after DNS resolution.",
+      "disclosure_date": "2026-12-02", "cwe": ["CWE-918"], "products": ["synthetic-url-fetcher"], "references": ["https://example.invalid/synthetic/CVE-2099-0002"],
+      "evidence_level": "confirmed_vulnerability", "severity": "high", "cvss": 7.5, "official": true, "kev": true, "synthetic": true,
+      "raw": {"synthetic": true, "record_type": "cve"}
+    },
+    {
+      "source_id": "sample", "external_id": "SYN-CVE-003", "cve_id": "CVE-2099-0003",
+      "title": "Synthetic incomplete patch for SVG sanitizer bypass",
+      "summary": "A synthetic advisory describes an incomplete fix for unsafe SVG processing. The patch blocked the script element in one upload handler, but another conversion path still renders SVG with active markup. Variant search identified a related media endpoint. CWE-1059, CWE-79. Affected products: synthetic-media-service. Impact: script execution in the browser. Remediation: apply an allowlist sanitizer at the shared rendering boundary and add regression fixtures.",
+      "disclosure_date": "2026-12-05", "cwe": ["CWE-1059", "CWE-79"], "products": ["synthetic-media-service"], "references": ["https://example.invalid/synthetic/CVE-2099-0003"],
+      "evidence_level": "confirmed_vulnerability", "severity": "high", "cvss": 7.1, "official": true, "synthetic": true,
+      "raw": {"synthetic": true, "record_type": "cve"}
+    },
+    {
+      "source_id": "sample", "external_id": "SYN-RES-001", "cve_id": null,
+      "title": "Research note: recursive parser stack and CPU growth in deeply nested JSON",
+      "summary": "A synthetic public research publication studies deeply nested JSON processing. A recursive parser consumes excessive CPU and stack before enforcing a nesting limit. The author recommends an execution budget and iterative parsing. CWE-674. Affected products: synthetic-json-parser.",
+      "disclosure_date": "2026-12-08", "cwe": ["CWE-674"], "products": ["synthetic-json-parser"], "references": ["https://example.invalid/synthetic/SYN-RES-001"],
+      "evidence_level": "research_hypothesis", "severity": "medium", "synthetic": true,
+      "raw": {"synthetic": true, "report_type": "research-publication"}
+    },
+    {
+      "source_id": "sample", "external_id": "SYN-RES-002", "cve_id": null,
+      "title": "Research note: race condition allows repeated coupon redemption",
+      "summary": "A synthetic public research note describes a race condition in coupon redemption. Two concurrent requests both observe the coupon as unused and both succeed. CWE-362. Affected products: synthetic-shop. Remediation: consume the coupon with an atomic conditional update.",
+      "disclosure_date": "2026-12-10", "cwe": ["CWE-362"], "products": ["synthetic-shop"], "references": ["https://example.invalid/synthetic/SYN-RES-002"],
+      "evidence_level": "research_hypothesis", "severity": "medium", "synthetic": true,
+      "raw": {"synthetic": true, "report_type": "research-publication"}
+    },
+    {
+      "source_id": "sample", "external_id": "SYN-CVE-004", "cve_id": "CVE-2099-0004",
+      "title": "Synthetic session survives account deletion in legacy API",
+      "summary": "A synthetic CVE record describes revoked sessions that remain valid after an account is deleted. The legacy endpoint checks only the session cookie and not account state. CWE-613. Affected products: synthetic-legacy-api. Remediation: invalidate all sessions on account removal and check account state on each request.",
+      "disclosure_date": "2026-12-12", "cwe": ["CWE-613"], "products": ["synthetic-legacy-api"], "references": ["https://example.invalid/synthetic/CVE-2099-0004"],
+      "evidence_level": "confirmed_vulnerability", "severity": "high", "cvss": 7.4, "official": true, "synthetic": true,
+      "raw": {"synthetic": true, "record_type": "cve"}
+    }
+  ]
+}
