@@ -284,3 +284,15 @@ def test_http_client_consumes_the_supplied_shared_budget():
     snap = asyncio.run(go())
     assert snap["counts_by_host"] == {"example.com": 2}
     assert [e["source"] for e in snap["events"]] == ["browser", "http"]
+
+
+def test_orchestrator_classifies_httpx_timeout():
+    import httpx
+
+    async def boom(ctx):
+        raise httpx.ReadTimeout("read timed out")
+
+    o = Orchestrator([Module("m", boom)])
+    asyncio.run(o.run(CTX))
+    assert o.status["m"] == "failed"
+    assert "ReadTimeout" in o.errors["m"]

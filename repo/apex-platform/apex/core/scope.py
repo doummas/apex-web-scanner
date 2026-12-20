@@ -56,7 +56,7 @@ class Scope(BaseModel):
     include_subdomains: bool = False       # inheritance: example.com also allows *.example.com
     mode: Mode = Mode.SAFE_ACTIVE
     max_rps: float = 5.0
-    max_requests_per_target: int = 2000
+    max_requests_per_target: int = 2000   # 0 means no requests allowed
     max_concurrency: int = 4
     authorization: AuthorizationProfile | None = None
     # Target-level controls (scan-as-code).  All are narrowing-only: empty means
@@ -86,6 +86,8 @@ class Scope(BaseModel):
             ipaddress.ip_network(c, strict=False)
         if not self.allow_domains and not self.allow_cidrs:
             raise ValueError("scope must contain at least one allowed domain or CIDR")
+        if self.max_requests_per_target < 0:
+            raise ValueError("max_requests_per_target must be >= 0 (0 means no requests allowed)")
         if self.max_rps <= 0 or self.max_rps > 50:
             raise ValueError("max_rps must be in (0, 50]")
         if self.max_concurrency < 1 or self.max_concurrency > 16:

@@ -15,7 +15,9 @@ from .scope import OutOfScope
 
 class ResourceBudget:
     def __init__(self, max_per_target: int, audit=None, max_events: int = 2000) -> None:
-        self.max_per_target = max(0, int(max_per_target))
+        if max_per_target is None or int(max_per_target) < 0:
+            raise ValueError("max_per_target must be >= 0 (0 means no requests allowed)")
+        self.max_per_target = int(max_per_target)
         self.audit = audit
         self.max_events = max_events
         self.counts: dict[str, int] = {}
@@ -26,7 +28,7 @@ class ResourceBudget:
     def acquire(self, url: str, source: str) -> str:
         host = urlsplit(url).hostname or ""
         n = self.counts.get(host, 0) + 1
-        if self.max_per_target and n > self.max_per_target:
+        if n > self.max_per_target:
             self.blocked += 1
             if self.audit:
                 self.audit("resource_budget_exhausted", {"host": host, "source": source,

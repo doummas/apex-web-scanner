@@ -2,6 +2,8 @@
 cancellation, persistent state and resumption."""
 from __future__ import annotations
 import asyncio, json, logging, time, uuid
+
+import httpx
 from dataclasses import dataclass, field
 from typing import Awaitable, Callable
 from sqlalchemy import text
@@ -92,6 +94,12 @@ class Orchestrator:
             except asyncio.TimeoutError:
                 self.errors[m.name] = "timeout"
                 self._set(ctx.scan_id, m.name, "failed", "timeout")
+            except httpx.TimeoutException as e:
+                # HTTPX timeout (connect/read/write/pool).  Normalize it as a
+                # structured module error while preserving the exception type.
+                detail = f"timeout: {type(e).__name__} (module={m.name}, target={getattr(ctx, 'target', '<unknown>')})"
+                self.errors[m.name] = detail
+                self._set(ctx.scan_id, m.name, "failed", detail[:2000])
             except OutOfScope as e:
                 self.errors[m.name] = str(e)
                 self._set(ctx.scan_id, m.name, "failed", f"scope: {e}")

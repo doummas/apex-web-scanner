@@ -19,6 +19,13 @@ class Settings(BaseModel):
     intel_offline: bool = False
     local_advisory_file: Path | None = None
 
+    @field_validator("request_timeout")
+    @classmethod
+    def _timeout(cls, v: float) -> float:
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not v > 0:
+            raise ValueError("request_timeout must be a positive number")
+        return v
+
     @field_validator("log_level")
     @classmethod
     def _lvl(cls, v: str) -> str:
@@ -40,7 +47,7 @@ class Settings(BaseModel):
         kw: dict = {}
         mapping = {
             "APEX_DATABASE_URL": "database_url", "APEX_DATA_DIR": "data_dir",
-            "APEX_LOG_LEVEL": "log_level", "APEX_DEFAULT_RPS": "default_rps",
+            "APEX_LOG_LEVEL": "log_level", "APEX_DEFAULT_RPS": "default_rps", "APEX_REQUEST_TIMEOUT": "request_timeout",
             "APEX_NVD_API_KEY": "nvd_api_key", "APEX_WPSCAN_API_TOKEN": "wpscan_api_token",
             "APEX_GITHUB_TOKEN": "github_token", "APEX_INTEL_OFFLINE": "intel_offline",
             "APEX_LOCAL_ADVISORY_FILE": "local_advisory_file",
