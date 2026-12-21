@@ -2,8 +2,11 @@
 evidence-backed findings through ctx.report()."""
 from __future__ import annotations
 import re, secrets
-from urllib.parse import urlsplit, urlencode, urlunsplit, parse_qsl, quote
-from ..core.baseline import capture as capture_baseline
+from urllib.parse import urlsplit, urlencode, urlunsplit, parse_qsl, quote, urljoin
+from ..core.baseline import capture as capture_baseline, content_family, similarity
+from ..core.scope import OutOfScope, ScopeViolation, EmergencyStop
+from .sqli import SQL_ERR
+from .xss import classify_reflection, summarize_contexts
 from ..core.client import Resp
 from ..core.context import ScanContext
 from ..core.findings import Finding, Evidence, Severity, State, Confidence
@@ -163,23 +166,97 @@ async def check_methods(ctx: ScanContext, base: str) -> None:
 
 
 async def check_cors(ctx: ScanContext, url: str) -> None:
+    """Header behaviour for arbitrary, null and operator-supplied origin variants.
+
+    Response headers alone do not prove that an attacker can read sensitive
+    data; the observations say what the server permits, not what data leaked.
+    """
     if not ctx.test_allowed("WEB-CORS-001"):
         return
-    evs, reflected = [], 0
-    for origin in ("https://apex-probe-a.invalid", "https://apex-probe-b.invalid"):
-        r = await ctx.client.get(url, headers={"Origin": origin})
-        acao, acac = r.headers.get("access-control-allow-origin", ""), r.headers.get("access-control-allow-credentials", "").lower()
-        if acao == origin and acac == "true":
-            reflected += 1
-            evs.append(Evidence(kind="http_exchange", summary=f"Origin {origin} reflected with credentials", detail=f"ACAO: {acao}\nACAC: {acac}", source=url,
-                                independent_key=f"cors:{origin}"))
     n = 0
+    probe_a, probe_b = "https://apex-probe-a.invalid", "https://apex-probe-b.invalid"
+
+    async def _probe(origin: str, method: str = "GET", extra: dict | None = None):
+        headers = {"Origin": origin, **(extra or {})}
+        r = await ctx.client.request(method, url, headers=headers)
+        acao = r.headers.get("access-control-allow-origin", "")
+        acac = r.headers.get("access-control-allow-credentials", "").lower()
+        return r, acao, acac == "true"
+
+    evs, reflected, preflight_reflected = [], 0, 0
+    for origin in (probe_a, probe_b):
+        r, acao, creds = await _probe(origin)
+        if acao == origin and creds:
+            reflected += 1
+            evs.append(Evidence(kind="http_exchange", summary=f"Origin {origin} reflected with credentials", detail=f"ACAO: {acao}\nACAC: true", source=url,
+                                independent_key=f"cors:{origin}"))
+    pr, pacao, pcreds = await _probe(probe_a, "OPTIONS", {"Access-Control-Request-Method": "GET"})
+    if pacao == probe_a and pcreds:
+        preflight_reflected += 1
+    ctx.shared.setdefault("cors_observations", {}).setdefault(url, {
+        "arbitrary_origins_reflected": reflected,
+        "preflight_reflected": preflight_reflected,
+        "preflight_status": pr.status})
     if reflected:
-        f = Finding(rule_id="WEB-CORS-001", title="Arbitrary origin reflected with credentials", asset=_origin(url), component=urlsplit(url).path or "/", category="cors",
-                    observation=f"{reflected}/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true", evidence=evs,
-                    state=State.CONFIRMED, confidence=Confidence.HIGH if reflected == 2 else Confidence.LOW, severity=Severity.HIGH if reflected == 2 else Severity.MEDIUM)
-        ctx.report(f)
-        n = 1
+        ctx.report(Finding(
+            rule_id="WEB-CORS-001", title="Arbitrary origin reflected with credentials", asset=_origin(url),
+            component=urlsplit(url).path or "/", category="cors",
+            observation=(f"{reflected}/2 distinct unrelated origins were reflected with Access-Control-Allow-Credentials: true. "
+                         "This shows the server permits credentialed cross-origin reads from arbitrary origins; no browser was used "
+                         "and no sensitive data was read, so data exposure is not established by these headers alone."),
+            evidence=evs, state=State.CONFIRMED, confidence=Confidence.HIGH if reflected == 2 else Confidence.LOW,
+            severity=Severity.HIGH if reflected == 2 else Severity.MEDIUM,
+            limitations="Header behaviour only; sensitive-data exposure and browser enforcement were not tested."))
+        n += 1
+
+    # Null origin: sandboxed iframes and data: documents send Origin: null.
+    rn, acaon, credn = await _probe("null")
+    pn, pacaon, pcredsn = await _probe("null", "OPTIONS", {"Access-Control-Request-Method": "GET"})
+    if acaon == "null" and credn and pacaon == "null" and pcredsn:
+        ctx.report(Finding(
+            rule_id="WEB-CORS-001", title="Null origin reflected with credentials", asset=_origin(url),
+            component=(urlsplit(url).path or "/") + ":null", category="cors",
+            observation=("Both the GET and preflight OPTIONS responses reflect Origin: null with "
+                         "Access-Control-Allow-Credentials: true. Sandboxed frames and local files send this origin; "
+                         "no browser was used and no data was read."),
+            evidence=[
+                Evidence(kind="http_exchange", summary="GET with Origin: null reflected", detail=f"ACAO: {acaon}\nACAC: true",
+                         source=url, independent_key="cors:null:get"),
+                Evidence(kind="http_exchange", summary="Preflight OPTIONS with Origin: null reflected",
+                         detail=f"ACAO: {pacaon}\nACAC: true", source=url, independent_key="cors:null:preflight"),
+            ], state=State.CONFIRMED, confidence=Confidence.HIGH, severity=Severity.MEDIUM,
+            limitations="Header behaviour only; data exposure was not tested."))
+        n += 1
+
+    # Operator-declared trusted origin: check common parser-confusion variants.
+    trusted = str(ctx.options.get("cors_allowed_origin") or "").strip()
+    if trusted:
+        tsp = urlsplit(trusted)
+        host = tsp.hostname or ""
+        variants = []
+        if host:
+            variants.append(("suffix", f"{tsp.scheme or 'https'}://{host}.attacker.invalid"))
+            variants.append(("prefix", f"{tsp.scheme or 'https'}://attacker-{host}"))
+            if (tsp.scheme or "https") == "https":
+                variants.append(("scheme-downgrade", f"http://{host}"))
+            variants.append(("trailing-dot", f"{tsp.scheme or 'https'}://{host}."))
+        for label, origin in variants:
+            rv, acaov, credv = await _probe(origin)
+            pv, pac, pcred = await _probe(origin, "OPTIONS", {"Access-Control-Request-Method": "GET"})
+            if acaov == origin and credv and pac == origin and pcred:
+                ctx.report(Finding(
+                    rule_id="WEB-CORS-001", title=f"Trusted-origin confusion ({label}) reflected with credentials",
+                    asset=_origin(url), component=(urlsplit(url).path or "/") + f":{label}", category="cors",
+                    observation=(f"The configured trusted origin {trusted} has a parser-confusion variant ({origin}) that is reflected "
+                                 "with Access-Control-Allow-Credentials: true on both GET and preflight. No browser was used."),
+                    evidence=[
+                        Evidence(kind="http_exchange", summary=f"Variant origin {origin} reflected", detail=f"ACAO: {acaov}\nACAC: true",
+                                 source=url, independent_key=f"cors:{label}:get"),
+                        Evidence(kind="http_exchange", summary="Preflight OPTIONS with variant origin reflected",
+                                 detail=f"ACAO: {pac}\nACAC: true", source=url, independent_key=f"cors:{label}:preflight"),
+                    ], state=State.CONFIRMED, confidence=Confidence.HIGH, severity=Severity.HIGH,
+                    limitations="Header behaviour only; data exposure and browser enforcement were not tested."))
+                n += 1
     ctx.mark("WEB-CORS-001", "executed", "", n)
 
 
@@ -195,10 +272,19 @@ async def check_exposure(ctx: ScanContext, base: str, paths=None) -> None:
     if not ctx.test_allowed("WEB-EXPOSE-001"):
         return
     root = _origin(base)
-    # soft-404 baseline
-    rnd = f"/apex-{secrets.token_hex(6)}"
-    bl = await ctx.client.head(root + rnd)
-    soft404 = bl.status == 200
+    soft_bodies = []
+    for _ in range(2):
+        try:
+            rb = await ctx.client.get(root + f"/apex-{secrets.token_hex(6)}")
+        except (OutOfScope, ScopeViolation, EmergencyStop, asyncio.CancelledError):
+            raise
+        except Exception:
+            rb = None
+        if rb is not None:
+            soft_bodies.append(rb)
+    soft404 = (len(soft_bodies) == 2 and soft_bodies[0].status == 200 and soft_bodies[1].status == 200
+               and content_family(soft_bodies[0].content_type) == content_family(soft_bodies[1].content_type)
+               and similarity(soft_bodies[0].text, soft_bodies[1].text) >= 0.95)
     n = 0
     for path, ctfrag, sev in (paths or SENSITIVE):
         r = await ctx.client.head(root + path)
@@ -211,18 +297,41 @@ async def check_exposure(ctx: ScanContext, base: str, paths=None) -> None:
             ok_type = looks_html
         if not ok_type:
             continue
-        evs = [Evidence(kind="http_exchange", summary=f"HEAD {path} -> 200 ({ct or 'no content-type'}, length {r.headers.get('content-length', '?')})", detail=f"HTTP {r.status}\ncontent-type: {ct}",
-                        source=root + path, independent_key="head")]
-        if soft404 and (r.headers.get("content-length") == bl.headers.get("content-length") and ct == bl.content_type.lower()):
-            continue  # indistinguishable from the server's catch-all
-        # corroboration: a second, differently-shaped request (conditional Range probe)
-        r2 = await ctx.client.get(root + path, headers={"Range": "bytes=0-0"})
-        if r2.status in (200, 206):
-            evs.append(Evidence(kind="http_exchange", summary=f"1-byte range request -> {r2.status}", detail=f"HTTP {r2.status} length-limited probe; body not retained", source=root + path, independent_key="range"))
-        confirm = len(evs) >= 2 and not soft404
+        # Body-level comparison: a missing Content-Length on HEAD never decides
+        # equivalence. A response that matches the random-path catch-all body is
+        # a soft-404 and is skipped.
+        try:
+            g = await ctx.client.get(root + path)
+        except (OutOfScope, ScopeViolation, EmergencyStop, asyncio.CancelledError):
+            raise
+        except Exception:
+            g = None
+        if g is None or g.status not in (200, 206):
+            continue
+        if soft404 and content_family(g.content_type) == content_family(soft_bodies[0].content_type) \
+                and similarity(g.text, soft_bodies[0].text) >= 0.95:
+            continue
+        evs = [
+            Evidence(kind="http_exchange", summary=f"HEAD {path} -> 200 ({ct or 'no content-type'})",
+                     detail=f"HTTP {r.status}\ncontent-type: {ct}\ncontent-length: {r.headers.get('content-length', 'not sent')}",
+                     source=root + path, independent_key="head"),
+            Evidence(kind="http_exchange", summary=f"GET {path} -> {g.status} differs from the random-path baseline",
+                     detail=(f"HTTP {g.status} {g.url}\ncontent-type: {g.content_type}\n"
+                             f"similarity_to_soft404_baseline="
+                             f"{similarity(g.text, soft_bodies[0].text):.2f}" if soft_bodies else
+                             f"HTTP {g.status} {g.url}\nno soft-404 baseline available"),
+                     source=root + path, independent_key="get"),
+        ]
+        # A response that differs from the random-path catch-all body is not a
+        # soft-404. The soft-404 behaviour is therefore controlled for this
+        # candidate, and two independent evidence items (HEAD + GET) confirm.
+        confirm = len(evs) >= 2
         ctx.report(Finding(rule_id="WEB-EXPOSE-001", title=f"Sensitive path exposed: {path}", asset=root, component=path, category="exposure",
-                           observation=f"{path} responds 200 with non-error content type {ct or 'unknown'}", evidence=evs,
-                           state=State.CONFIRMED if confirm else State.POTENTIAL, confidence=Confidence.HIGH if confirm else Confidence.LOW, severity=sev))
+                           observation=f"{path} responds 200 via HEAD and GET with content type {ct or 'unknown'}, "
+                                       "and its body differs from the server's random-path response.", evidence=evs,
+                           state=State.CONFIRMED if confirm else State.POTENTIAL, confidence=Confidence.HIGH if confirm else Confidence.LOW,
+                           severity=sev, quality_context={"soft404": False, "soft404_baseline_present": soft404},
+                           limitations="Existence is inferred from response metadata and body shape; content is capped and not interpreted."))
         n += 1
     ctx.mark("WEB-EXPOSE-001", "executed", "soft-404 baseline detected" if soft404 else "", n)
 
@@ -251,6 +360,7 @@ async def check_reflection(ctx: ScanContext, endpoints: list[dict], limit: int =
                 break
             tested += 1
             hits = []
+            contexts: list[dict] = []
             for _ in range(2):
                 c = "apx" + secrets.token_hex(4)
                 probe = f'{c}"\'<{c}>'
@@ -258,96 +368,142 @@ async def check_reflection(ctx: ScanContext, endpoints: list[dict], limit: int =
                 if "html" in r.content_type.lower() and f"<{c}>" in r.text:
                     i = r.text.find(f"<{c}>")
                     snippet = r.text[max(0, i - 40):i + len(c) + 60].replace("\n", " ")[:160]
-                    hits.append(Evidence(kind="http_exchange", summary=f"canary <{c}> reflected unencoded", detail=f"param={p}\nHTTP {r.status}\ncontext: {snippet}",
+                    summary = summarize_contexts(classify_reflection(r.text, f"<{c}>"))
+                    contexts.append(summary)
+                    hits.append(Evidence(kind="http_exchange",
+                                         summary=f"canary <{c}> reflected unencoded ({summary['detail'] or summary['primary']})",
+                                         detail=f"param={p}\nHTTP {r.status}\ncontext: {snippet}",
                                          source=r.url, independent_key=f"canary:{c}"))
             if hits:
+                summ = contexts[0] if contexts else {"primary": "html_text", "kinds": ["html_text"], "executable_potential": True, "detail": "HTML text"}
+                executable = any(c.get("executable_potential") for c in contexts or [summ])
+                kinds = sorted({k for c in contexts for k in c.get("kinds", [])}) or [summ.get("primary", "html_text")]
+                obs = (f"HTML metacharacters from the request are reflected without encoding in a text/html response "
+                       f"({summ.get('detail') or summ.get('primary')}). "
+                       + ("The reflection context can execute markup or script if a payload is crafted for it; "
+                          if executable else
+                          "The reflection context is not directly executable without an additional breakout sequence; ") +
+                       "no browser execution was performed, so script execution is not confirmed.")
                 ctx.report(Finding(rule_id="WEB-XSS-001", title=f"Unencoded reflection of parameter '{p}'", asset=_origin(e["url"]), component=f"{urlsplit(e['url']).path}?{p}",
-                                   category="injection", observation=("HTML metacharacters from the request are reflected without encoding in a text/html response. "
-                                                                      "This demonstrates HTML injection potential; no browser execution was performed, so script execution is not confirmed."),
-                                   evidence=hits, state=State.POTENTIAL, confidence=Confidence.MEDIUM, severity=Severity.MEDIUM,
-                                   tags=["html-injection", "reflection-only"],
+                                   category="injection", observation=obs,
+                                   evidence=hits, state=State.POTENTIAL,
+                                   confidence=Confidence.MEDIUM if executable else Confidence.LOW,
+                                   severity=Severity.MEDIUM if executable else Severity.LOW,
+                                   tags=["html-injection", "reflection-only"] + [f"context:{k}" for k in kinds],
+                                   quality_context={"reflection_context": kinds, "executable_potential": executable},
                                    limitations="Reflection alone does not prove executable XSS; browser context and CSP were not evaluated here."))
                 n += 1
     ctx.mark("WEB-XSS-001", "executed" if tested else "not_applicable", "no parameterised endpoints" if not tested else "", n)
 
 
-SQL_ERR = re.compile(r"(you have an error in your sql syntax|unclosed quotation mark|quoted string not properly terminated|sqlite3?\.(operational|programming)error|SQLSTATE\[|pg_query\(\)|ORA-\d{5}|unterminated quoted string|near \".*\": syntax error)", re.I)
-
-
-async def check_sqli_indicator(ctx: ScanContext, endpoints: list[dict], limit: int = 10) -> None:
-    if not ctx.test_allowed("WEB-SQLI-001"):
-        return
-    n = tested = 0
-    seen: set[tuple[str, str]] = set()
-    for e in endpoints:
-        if e["method"] != "GET" or not e["params"]:
-            continue
-        for p in e["params"][:3]:
-            key = (e["url"], p)
-            if key in seen:
-                continue
-            seen.add(key)
-            if tested >= limit:
-                break
-            tested += 1
-            base = await capture_baseline(ctx, e["url"], samples=2)
-            if base is None:
-                continue
-            orig = dict(parse_qsl(urlsplit(e["url"]).query)).get(p, "") or "1"
-            # Benign control changes the value without SQL metacharacters.  If
-            # the same error signature appears there, the differential is not
-            # specific to SQL syntax and is suppressed.
-            ctl = await ctx.client.get(_with_param(e["url"], p, orig + "apexcontrol"))
-            if SQL_ERR.search(ctl.text) or SQL_ERR.search(base.text):
-                continue
-            probes = []
-            for _ in range(2):
-                probes.append(await ctx.client.get(_with_param(e["url"], p, orig + "'")))
-            matches = [SQL_ERR.search(r.text) for r in probes]
-            if all(matches):
-                mr = matches[0]
-                evs = [
-                    Evidence(kind="http_exchange", summary="Baseline response contains no SQL error signature",
-                             detail=f"stable={base.stable} similarity={base.similarity:.2f}; HTTP {base.status}", source=e["url"],
-                             independent_key="sqli:baseline"),
-                    Evidence(kind="http_exchange", summary="Benign control value contains no SQL error signature",
-                             detail=f"control value appended without SQL metacharacters; HTTP {ctl.status}", source=ctl.url,
-                             independent_key="sqli:control"),
-                ]
-                for idx, r in enumerate(probes, 1):
-                    evs.append(Evidence(kind="http_exchange", summary=f"error signature on repeated quote probe {idx}: {mr.group(0)[:60]}",
-                                        detail=f"HTTP {r.status}; identical probe repeated to check reproducibility", source=r.url,
-                                        independent_key="sqli:quote-probe"))
-                ctx.report(Finding(rule_id="WEB-SQLI-001", title=f"SQL error message triggered via '{p}'", asset=_origin(e["url"]), component=f"{urlsplit(e['url']).path}?{p}", category="injection",
-                                   observation=("A trailing single quote produced a database error signature on two repeated probes; the baseline and a benign control did not. "
-                                                "This is an error-based injection signal, not proof that data can be extracted."),
-                                   evidence=evs, state=State.POTENTIAL, confidence=Confidence.MEDIUM, severity=Severity.HIGH,
-                                   tags=["error-based", "error-signature"],
-                                   quality_context={"baseline_stable": base.stable, "control": "clean", "interference": base.interference},
-                                   limitations=("Baseline responses were unstable between samples. " if not base.stable else "") +
-                                               "Repeated identical probes are reproducibility checks, not independent evidence sources."))
-                n += 1
-    ctx.mark("WEB-SQLI-001", "executed" if tested else "not_applicable", "" if tested else "no parameterised endpoints", n)
+async def check_sqli_indicator(ctx: ScanContext, endpoints: list[dict], limit: int = 20) -> None:
+    """Delegate to the differential SQL injection engine (apex.web.sqli)."""
+    from . import sqli
+    await sqli.run(ctx, endpoints, limit=limit)
 
 
 REDIRECT_PARAMS = re.compile(r"^(url|next|redirect|redirect_uri|return|returnto|return_url|goto|dest|destination|continue|target|to)$", re.I)
+
+
+REDIRECT_VARIANTS = [
+    ("absolute", "https://apex-redirect-canary.invalid/"),
+    ("protocol-relative", "//apex-redirect-canary.invalid/"),
+    ("backslash", "/\\apex-redirect-canary.invalid/"),
+    ("userinfo-prefix", "https://127.0.0.1@apex-redirect-canary.invalid/"),
+]
+
+
+def external_redirect_target(base_url: str, location: str) -> str:
+    """Return the external destination when Location escapes the target host, else "".
+
+    Backslashes are normalised to slashes because browsers treat them as path
+    separators in special schemes, so `/\\evil.example` becomes `//evil.example`.
+    """
+    if not location:
+        return ""
+    loc = location.strip().replace("\\", "/")
+    dest = urljoin(base_url, loc)
+    dp = urlsplit(dest)
+    bp = urlsplit(base_url)
+    if dp.scheme not in ("http", "https") or not dp.hostname:
+        return ""
+    if (dp.hostname or "").lower() == (bp.hostname or "").lower():
+        return ""
+    return dest
+
+
+async def _redirect_chain(ctx: ScanContext, url: str, *, max_hops: int = 5):
+    """Follow in-scope redirects with browser-style URL normalisation.
+
+    Returns (last_response, visited_urls, external_destination). At each hop the
+    Location is resolved the way a browser parses it (backslash treated as a
+    slash). A destination on another host is returned as the final destination
+    and is never requested. A destination that is outside scope controls on the
+    same host stops the chain without a finding.
+    """
+    cur = url
+    visited: list[str] = []
+    r = None
+    for _ in range(max_hops):
+        r = await ctx.client.get(cur, follow=False)
+        visited.append(cur)
+        if r.status not in (301, 302, 303, 307, 308):
+            return r, visited, ""
+        loc = r.headers.get("location", "").strip()
+        if not loc:
+            return r, visited, ""
+        dest = urljoin(cur, loc.replace("\\", "/"))
+        dp = urlsplit(dest)
+        cp = urlsplit(cur)
+        if dp.scheme in ("http", "https") and (dp.hostname or "").lower() != (cp.hostname or "").lower():
+            return r, visited, dest
+        if dp.scheme not in ("http", "https"):
+            return r, visited, ""
+        try:
+            ctx.scope.check_url(dest)
+        except ScopeViolation:
+            return r, visited, ""
+        cur = dest
+    return r, visited, ""
 
 
 async def check_open_redirect(ctx: ScanContext, endpoints: list[dict]) -> None:
     if not ctx.test_allowed("WEB-REDIR-001"):
         return
     n = tested = 0
-    canary = "https://apex-redirect-canary.invalid/"
+    seen: set[tuple[str, str]] = set()
     for e in endpoints:
+        if e["method"] != "GET":
+            continue
         for p in e["params"]:
-            if not REDIRECT_PARAMS.match(p) or e["method"] != "GET":
+            if not REDIRECT_PARAMS.match(p):
                 continue
+            key = (urlsplit(e["url"]).path, p)
+            if key in seen:
+                continue
+            seen.add(key)
             tested += 1
-            r = await ctx.client.get(_with_param(e["url"], p, canary))
-            if r.status in (301, 302, 303, 307, 308) and r.headers.get("location", "") == canary:
+            hits, chain_info = [], []
+            for label, payload in REDIRECT_VARIANTS:
+                url = _with_param(e["url"], p, payload)
+                r, visited, dest = await _redirect_chain(ctx, url)
+                if not dest or r is None:
+                    continue
+                loc = r.headers.get("location", "")
+                chain_info.append(f"{label}: {' -> '.join(visited)} -> {dest}")
+                hits.append(Evidence(
+                    kind="http_exchange", summary=f"{label} payload redirects off-host to {urlsplit(dest).hostname}",
+                    detail=(f"HTTP {r.status} {r.url}\nLocation: {loc}\nfinal_destination: {dest}\n"
+                            f"hop_count: {len(visited)}\nchain: {' -> '.join(visited)}"),
+                    source=r.url, independent_key=f"redirect:{label}"))
+            if hits:
                 ctx.report(Finding(rule_id="WEB-REDIR-001", title=f"Open redirect via '{p}'", asset=_origin(e["url"]), component=f"{urlsplit(e['url']).path}?{p}", category="redirect",
-                                   observation="Server redirects to an arbitrary external URL supplied in the parameter",
-                                   evidence=[Evidence(kind="http_exchange", summary=f"HTTP {r.status} Location echoes canary", detail=f"Location: {canary}", source=r.url)],
-                                   state=State.CONFIRMED, confidence=Confidence.HIGH, severity=Severity.MEDIUM))
+                                   observation=("A redirect-style parameter accepts an off-host destination. The redirect chain was followed "
+                                                "within scope until the final redirect target pointed to a different host; "
+                                                "the external destination was not requested. " + "; ".join(chain_info[:2])),
+                                   evidence=hits,
+                                   state=State.CONFIRMED, confidence=Confidence.HIGH, severity=Severity.MEDIUM,
+                                   tags=["off-host-redirect"],
+                                   limitations="Only redirect-style parameter names were tested; allowlisted third-party redirects may look like findings."))
                 n += 1
     ctx.mark("WEB-REDIR-001", "executed" if tested else "not_applicable", "" if tested else "no redirect-style parameters", n)

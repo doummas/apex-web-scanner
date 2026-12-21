@@ -6,6 +6,7 @@ import asyncio, base64, json, os, re, socket, ssl, struct, time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
+from ..core.client import TargetThrottled
 from ..core.context import ScanContext
 from ..core.findings import Finding, Evidence, Severity, State, Confidence
 from ..core.scope import OutOfScope, ScopeViolation, EmergencyStop
@@ -19,7 +20,44 @@ def _ids(ctx) -> dict:
     return ctx.options.get("identities") or {}
 
 
+async def _ensure_sessions(ctx):
+    """Build one isolated session for every identity that declares a login workflow."""
+    cached = ctx.shared.get("identity_sessions")
+    if cached is not None:
+        return cached
+    from .identity import IdentityManager
+    budget = ctx.budget or (ctx.client.budget if ctx.client is not None else None)
+    mgr = IdentityManager(ctx.scope, budget=budget, timeout=float(ctx.options.get("request_timeout", 10.0)))
+    for name, entry in _ids(ctx).items():
+        if not isinstance(entry, dict) or not entry.get("login"):
+            continue
+        try:
+            ok, reason = await mgr.login(name, entry)
+        except Exception as e:
+            ok, reason = False, f"{type(e).__name__}: {e}"
+        if not ok:
+            ctx.shared.setdefault("identity_errors", []).append({"identity": name, "reason": reason})
+    ctx.shared["identity_sessions"] = mgr
+    return mgr
+
+
 async def _as(ctx, ident: str | None, url: str):
+    if ident:
+        try:
+            mgr = await _ensure_sessions(ctx)
+        except Exception:
+            mgr = None
+        sess = mgr.get(ident) if mgr is not None else None
+        if sess is not None:
+            try:
+                return await sess.request("GET", url)
+            except (OutOfScope, ScopeViolation, EmergencyStop, asyncio.CancelledError):
+                raise
+            except TargetThrottled as e:
+                ctx.note_throttle(str(e))
+                return None
+            except Exception:
+                return None
     hdr = dict((_ids(ctx).get(ident) or {}).get("headers") or {}) if ident else {}
     try:
         return await ctx.client.request("GET", url, headers=hdr)
@@ -76,7 +114,13 @@ async def check_bola(ctx: ScanContext) -> None:
                                Evidence(kind="http_exchange", summary=f"control object as '{other}' -> {rc.status if rc else 'n/a'}", detail="", source=url, independent_key="bola:control")],
                               State.CONFIRMED, Confidence.HIGH, Severity.HIGH))
                 n += 1
-    ctx.mark("API-BOLA-001", "executed", "", n)
+    if n:
+        ctx.mark("API-BOLA-001", "executed", "", n)
+    elif ctx.shared.get("identity_errors"):
+        ctx.mark("API-BOLA-001", "inconclusive", "identity login failed: " +
+                 "; ".join(f"{e['identity']}: {e['reason']}" for e in ctx.shared["identity_errors"])[:500])
+    else:
+        ctx.mark("API-BOLA-001", "executed", "", n)
 
 
 async def check_bfla(ctx: ScanContext) -> None:
@@ -381,6 +425,12 @@ async def run(ctx: ScanContext) -> None:
     for fn, tid in ((check_bola, "API-BOLA-001"), (check_bfla, "API-BFLA-001"), (check_data, "API-DATA-001"), (check_mass, "API-MASS-001"), (check_oidc, "API-OIDC-001"),
                     (check_saml, "API-SAML-001"), (check_grpc, "API-GRPC-001"), (check_ws, "API-WS-001")):
         try:
-            await fn(ctx)
+            await ctx.guarded(tid, fn, ctx)
         except ScopeViolation as e:           # a host/port outside the authorized scope: record, never connect, continue
             ctx.mark(tid, "blocked", str(e))
+    mgr = ctx.shared.pop("identity_sessions", None)
+    if mgr is not None:
+        try:
+            await mgr.close()
+        except Exception:
+            pass

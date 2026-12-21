@@ -2,7 +2,7 @@ import asyncio, httpx, pytest
 from apex.core.scope import Scope, Mode, OutOfScope, EmergencyStop, AuthorizationProfile, trigger_emergency_stop
 from apex.core.client import ScopedClient
 from apex.core.findings import Finding, Evidence, State, Severity, Confidence, VerificationPolicy, verify, FindingStore, redact
-from apex.core.registry import REGISTRY, coverage, TestRun
+from apex.core.registry import REGISTRY, T, coverage, TestRun, outcome_for_status
 from apex.core.orchestrator import Orchestrator, Module
 from apex.core.graph import AssetGraph
 from apex.core.risk import prioritize, RiskContext
@@ -189,6 +189,44 @@ def test_coverage_excludes_unimplemented_and_na():
     assert "does not mean" in c["note"]
     assert any(g["reason"].startswith("failed") for g in d["gaps"])
     assert c["totals"]["registered"] >= c["totals"]["implemented"]
+
+
+def test_coverage_tolerates_uppercase_and_unknown_statuses():
+    """coverage() must not crash on statuses modules emit in different case."""
+    T(id="Z-COV-001", name="cov1", domain="web", category="x")
+    T(id="Z-COV-002", name="cov2", domain="web", category="x")
+    T(id="Z-COV-003", name="cov3", domain="web", category="x")
+    T(id="Z-COV-004", name="cov4", domain="web", category="x")
+    T(id="Z-COV-005", name="cov5", domain="web", category="x")
+    runs = [
+        TestRun(test_id="Z-COV-001", status="executed"),
+        TestRun(test_id="Z-COV-002", status="SKIPPED"),
+        TestRun(test_id="Z-COV-003", status="ERROR"),
+        TestRun(test_id="Z-COV-004", status="PASS"),
+        TestRun(test_id="Z-COV-005", status="made-up-status"),
+    ]
+    d = coverage(REGISTRY, runs)["domains"]["web"]
+    assert d["executed"] == 2          # executed + PASS
+    assert d["skipped"] == 1
+    # The two problem statuses are gaps; the rest of the domain is unaffected.
+    gap_ids = {g["id"] for g in d["gaps"]}
+    assert "Z-COV-003" in gap_ids and "Z-COV-005" in gap_ids
+    # ERROR and the unknown status are not counted as executed or skipped.
+    assert d["executed"] + d["skipped"] + d["not_run"] + d["failed"] + d["blocked"] + d["not_applicable"] == d["applicable"]
+
+
+def test_outcome_for_status_never_claims_clean_on_unknown():
+    assert outcome_for_status("executed", findings=0) == "NEGATIVE"
+    assert outcome_for_status("executed", findings=2) == "POTENTIAL"
+    assert outcome_for_status("executed", findings=0, inconclusive=True) == "INCONCLUSIVE"
+    assert outcome_for_status("failed", findings=0) == "ERROR"
+    assert outcome_for_status("ERROR", findings=3) == "ERROR"
+    assert outcome_for_status("blocked", findings=0) == "BLOCKED"
+    assert outcome_for_status("skipped", findings=0) == "NOT_TESTED"
+    assert outcome_for_status("not_applicable", findings=0) == "NOT_TESTED"
+    # A status the engine does not know is not evidence of a clean result.
+    assert outcome_for_status("made-up-status", findings=0) == "INCONCLUSIVE"
+    assert outcome_for_status("made-up-status", findings=4) == "INCONCLUSIVE"
 
 
 # ---------------- orchestrator ----------------

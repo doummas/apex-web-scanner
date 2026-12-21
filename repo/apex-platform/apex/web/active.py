@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio, base64, binascii, json, random, re, socket, string
 from urllib.parse import urlsplit, urlunsplit, urlencode, parse_qsl, unquote
 from ..core.baseline import capture as capture_baseline
-from ..core.client import Resp
+from ..core.client import Resp, TargetThrottled
 from ..core.context import ScanContext
 from ..core.findings import Finding, Evidence, Severity, State, Confidence
 from ..core.scope import OutOfScope, ScopeViolation, EmergencyStop
@@ -43,6 +43,9 @@ async def _safe_get(ctx, url, **kw):
         return await ctx.client.get(url, **kw)
     except (OutOfScope, ScopeViolation, EmergencyStop, asyncio.CancelledError):
         raise
+    except TargetThrottled as e:
+        ctx.note_throttle(str(e))
+        return None
     except Exception:
         return None
 
@@ -354,6 +357,7 @@ async def check_ssrf(ctx: ScanContext) -> None:
         return
     n = 0
     seen = set()
+    candidates: list[tuple[dict, str, str]] = []
     for e in ctx.shared.get("endpoints", []):
         sp = urlsplit(e["url"])
         qd = dict(parse_qsl(sp.query))
@@ -361,12 +365,57 @@ async def check_ssrf(ctx: ScanContext) -> None:
             val = qd.get(p, "")
             if (SSRF_NAME.match(p) or re.match(r"https?://", val)) and (sp.path, p) not in seen:
                 seen.add((sp.path, p))
+                candidates.append((e, p, sp.path))
                 ctx.report(_f("WEB-SSRF-001", f"Parameter '{p}' looks like a server-side fetch target", _origin(e["url"]), f"{sp.path}?{p}", "ssrf",
-                              "Name or sample value suggests the server fetches this URL. APEX sent nothing to internal or external addresses; this is a candidate for manual testing.",
+                              "Name or sample value suggests the server fetches this URL. No proof of a server-side fetch is claimed by this indicator; use an OAST provider to test the candidate.",
                               [Evidence(kind="note", summary=f"{e['method']} {sp.path} parameter {p}", detail=f"sample value: {val[:80]}", source=e["url"])],
                               State.POTENTIAL, Confidence.LOW, Severity.LOW))
                 n += 1
     ctx.mark("WEB-SSRF-001", "executed" if ctx.shared.get("endpoints") else "not_applicable", "" if ctx.shared.get("endpoints") else "no endpoints discovered", n)
+    await _ssrf_oast(ctx, candidates)
+
+
+async def _ssrf_oast(ctx: ScanContext, candidates: list[tuple[dict, str, str]]) -> None:
+    """Confirm a server-side fetch only with a uniquely correlated callback."""
+    tid = "WEB-SSRF-002"
+    if ctx.oast is None:
+        if ctx.test_allowed(tid):
+            ctx.mark(tid, "blocked", "no OAST provider configured for this scan (set options.oast)")
+        return
+    if not ctx.test_allowed(tid):
+        return
+    if not candidates:
+        ctx.mark(tid, "not_applicable", "no URL-like parameters discovered")
+        return
+    wait = float(ctx.options.get("oast_wait_seconds", 2.0))
+    n = 0
+    tested = 0
+    for e, p, path in candidates[:10]:
+        alloc = ctx.oast.allocate(ctx.scan_id, test_id=tid, endpoint=e["url"],
+                                  insertion_point=p, technique="ssrf")
+        probe_url = _with_param(e["url"], p, alloc.http_url)
+        r = await _safe_get(ctx, probe_url)
+        tested += 1
+        corr = await ctx.oast.wait(alloc.token, timeout=wait)
+        if not corr.confirmed:
+            continue
+        kinds = ", ".join(corr.interaction_kinds) or "unknown"
+        evs = [Evidence(kind="http_exchange", summary=f"Probe sent to '{p}' with unique callback URL",
+                        detail=f"HTTP {r.status if r else 'n/a'} {probe_url}", source=probe_url,
+                        independent_key=f"ssrf:probe:{alloc.token}"),
+               Evidence(kind="oast", summary=f"Correlated {kinds} callback for token {alloc.token[:6]}…",
+                        detail=f"outcome={corr.outcome}; kinds={kinds}; events={len(corr.http_events) + len(corr.dns_events)}; {corr.reason}",
+                        source=f"oast://{alloc.token[:6]}", independent_key=f"ssrf:callback:{alloc.token}")]
+        ctx.report(_f(tid, f"SSRF confirmed via out-of-band callback through '{p}'", _origin(e["url"]), f"{path}?{p}", "ssrf",
+                      f"The target was given a unique callback URL in parameter '{p}' and the callback service recorded a {kinds} interaction with the exact token. "
+                      "No internal network, cloud metadata or private resource was requested.",
+                      evs, State.CONFIRMED, Confidence.HIGH, Severity.HIGH, tags=["oast-callback"],
+                      limitations="The local OAST provider only proves an application-originated callback to the loopback listener; public DNS OAST requires delegated infrastructure."))
+        n += 1
+    if n:
+        ctx.mark(tid, "executed", "", n)
+    else:
+        ctx.mark(tid, "inconclusive", "no callback observed; absence of a callback is not proof that SSRF is absent")
 
 
 async def check_upload(ctx: ScanContext) -> None:
@@ -559,9 +608,18 @@ async def check_sxss(ctx: ScanContext) -> None:
     ctx.mark("WEB-SXSS-001", "executed" if forms else "not_applicable", "" if forms else "no POST forms discovered", n)
 
 
+ACTIVE_CHECKS = {
+    "check_ssti": "WEB-SSTI-001", "check_crlf": "WEB-CRLF-001", "check_host": "WEB-HOST-001",
+    "check_traversal": "WEB-TRAV-001", "check_xxe": "WEB-XXE-001", "check_cmdi": "WEB-CMDI-001",
+    "check_deser": "WEB-DESER-001", "check_ssrf": "WEB-SSRF-001", "check_upload": "WEB-UPLOAD-001",
+    "check_domxss": "WEB-DOMXSS-001", "check_pmsg": "WEB-PMSG-001", "check_proto": "WEB-PROTO-001",
+    "check_smuggling": "WEB-SMUG-001", "check_sxss": "WEB-SXSS-001",
+}
+
+
 async def run(ctx: ScanContext) -> None:
     for t in ("WEB-NOSQL-001", "WEB-LDAP-001", "WEB-XPATH-001"):
-        await check_error_differential(ctx, t)
+        await ctx.guarded(t, check_error_differential, ctx, t)
     for fn in (check_ssti, check_crlf, check_host, check_traversal, check_xxe, check_cmdi, check_deser, check_ssrf, check_upload,
                check_domxss, check_pmsg, check_proto, check_smuggling, check_sxss):
-        await fn(ctx)
+        await ctx.guarded(ACTIVE_CHECKS[fn.__name__], fn, ctx)

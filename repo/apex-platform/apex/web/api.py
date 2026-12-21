@@ -2,6 +2,7 @@
 from __future__ import annotations
 import base64, json, time
 from urllib.parse import urlsplit
+from ..core.client import TargetThrottled
 from ..core.context import ScanContext
 from ..core.findings import Finding, Evidence, Severity, State, Confidence
 
@@ -63,7 +64,11 @@ async def run(ctx: ScanContext, base: str) -> dict:
         n = 0
         max_ops = int(ctx.options.get("max_api_operations", 500))
         for p in DOC_PATHS:
-            r = await ctx.client.get(root + p)
+            try:
+                r = await ctx.client.get(root + p)
+            except TargetThrottled as e:
+                ctx.note_throttle(str(e))
+                break
             if r.status == 200 and "json" in r.content_type.lower():
                 try:
                     doc = json.loads(r.text)
