@@ -89,6 +89,14 @@ def _load_all() -> None:
     _impl("WEB-REDIR-001", "Open redirect indicator", "web", "redirect", cwe=["CWE-601"], owasp=["WSTG-CLNT-04"], policy=DET,
           detect="Supply a reserved .invalid URL in redirect-style parameters; flag Location echo (redirect is not followed)", fp="Must be a 3xx with exact Location match",
           rem="Allowlist redirect targets")
+    _impl("PATH-CHAIN-001", "Attack-path composition over recorded findings", "web", "attack-path", mode=Mode.PASSIVE, policy=P(can_confirm=False),
+          detect="Compose recorded findings with declared chain templates; each path inherits the weakest link state",
+          evid="Finding ids, states and evidence references for every link",
+          fp="Every template rule must match on the same host; only CONFIRMED and POTENTIAL findings may link",
+          rem="Review each link and validate it manually in an authorized environment",
+          ver="Passive analysis over recorded findings; never stronger than the weakest link",
+          lim="No step is exercised; a path is a composition hypothesis, not an exploit demonstration", assets=("webapp", "api"),
+          conf="Ordinal; the path can never be stronger than its weakest link")
     _impl("WEB-JS-001", "Dangerous DOM sink in client script", "web", "client-side", cwe=["CWE-79"], owasp=["WSTG-CLNT-01"], policy=HEUR, mode=Mode.READ_ONLY,
           detect="Static scan of same-origin JS for innerHTML/document.write/eval fed by location/URL sources", rem="Use textContent / safe sinks; sanitize", lim="Pattern hypothesis only")
     _impl("WEB-JS-002", "Secret-like value in client script", "web", "secrets", cwe=["CWE-798", "CWE-540"], owasp=["WSTG-CONF-05"], policy=HEUR, mode=Mode.READ_ONLY,

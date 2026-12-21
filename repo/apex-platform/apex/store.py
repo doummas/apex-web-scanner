@@ -66,7 +66,7 @@ def checkpoint(engine: Engine, ctx: ScanContext) -> None:
             persist_source_map(c, ctx.shared["source_intelligence"], sid)
         if ctx.budget is not None:
             ctx.shared["resource_budget"] = ctx.budget.snapshot()
-        light = {k: v for k, v in ctx.shared.items() if k in ("pages", "discovered_pages", "crawl", "crawl_failures", "sitemap_refs", "endpoints", "scripts", "js_endpoints", "robots_disallow", "dns", "api_inventory", "api_documents", "tls", "open_ports", "tech", "authorization_observations", "application_map", "resource_budget", "vpi", "insertion_points", "insertion_points_summary", "oast_availability")}
+        light = {k: v for k, v in ctx.shared.items() if k in ("pages", "discovered_pages", "crawl", "crawl_failures", "sitemap_refs", "endpoints", "scripts", "js_endpoints", "robots_disallow", "dns", "api_inventory", "api_documents", "tls", "open_ports", "tech", "authorization_observations", "application_map", "resource_budget", "vpi", "insertion_points", "insertion_points_summary", "oast_availability", "attack_paths")}
         if ctx.shared.get("source_intelligence"):
             si = ctx.shared["source_intelligence"]
             light["source_intelligence_summary"] = {

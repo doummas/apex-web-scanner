@@ -87,7 +87,8 @@ This audit was produced by reading the current source files and running the curr
 
 Implemented this session: Phases 1 (partly), 3 integration, 4, 5, and parts of 6. See `docs/APEX_2_ARCHITECTURE.md` for the exact status table.
 
-Still required: browser installation and validated exploration, browser egress proxy, public/self-hosted remote OAST with DNS delegation, XXE OAST, blind SQLi OAST, scheduler with per-category explanations, attack-path engine, business-logic state machine, plugin example and containment, HTTP/2, worker isolation/recovery, PostgreSQL tests, real benchmark runs, full line-by-line audit of all files.
+Still required: browser installation and validated exploration, browser egress proxy, public/self-hosted remote OAST with DNS delegation, XXE OAST, blind SQLi OAST, scheduler with per-category explanations, business-logic state machine, plugin example and containment, HTTP/2, worker isolation/recovery, PostgreSQL tests, real benchmark runs, full line-by-line audit of all files.
+Attack-path engine: partial, see docs/APEX_ATTACK_PATHS.md.
 
 ## 7. Test gaps
 

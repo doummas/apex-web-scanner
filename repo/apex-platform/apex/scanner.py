@@ -1,6 +1,6 @@
 """Scan assembly: profiles -> modules -> orchestrator -> persistence."""
 from __future__ import annotations
-import asyncio, ipaddress, json, logging, random, time, uuid
+import asyncio, ipaddress, json, logging, random, uuid
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -31,9 +31,9 @@ log = logging.getLogger("apex.scanner")
 PROFILES = {
     "passive": ["dns"],
     "recon": ["dns", "http", "tls", "ports"],
-    "web": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "appmap"],
-    "wordpress": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "wordpress", "appmap"],
-    "full": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "nuclei", "appmap", "vpi"],
+    "web": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "appmap", "attack_paths"],
+    "wordpress": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "wordpress", "appmap", "attack_paths"],
+    "full": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "nuclei", "appmap", "attack_paths", "vpi"],
     "source": ["source", "artifacts"],
     "research": ["research"],
     "nuclei": ["http", "nuclei"],
@@ -41,14 +41,14 @@ PROFILES = {
     # loopback target in LAB_ONLY scope, so this profile cannot be pointed at a
     # production system.
     "edge": ["edge_research"],
-    "active": ["dns", "http", "tls", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "appmap"],
+    "active": ["dns", "http", "tls", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "appmap", "attack_paths"],
     # Progressive aliases.  They select existing modules only; no separate
     # scanner is introduced.  Deep adds active verification to the standard web
     # profile and remains bounded by the same scope/request controls.
-    "quick": ["dns", "http", "tls", "crawl", "browser", "web_checks", "appmap"],
-    "standard": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "appmap"],
-    "deep": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "appmap", "vpi"],
-    "comprehensive": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "appmap", "vpi"],
+    "quick": ["dns", "http", "tls", "crawl", "browser", "web_checks", "appmap", "attack_paths"],
+    "standard": ["dns", "http", "tls", "crawl", "browser", "web_checks", "js", "api", "appmap", "attack_paths"],
+    "deep": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "appmap", "attack_paths", "vpi"],
+    "comprehensive": ["dns", "http", "tls", "ports", "crawl", "browser", "web_checks", "web_active", "js", "api", "api_authz", "services", "wordpress", "source", "artifacts", "appmap", "attack_paths", "vpi"],
     # VPI profile: run human-approved Vulnerability Pattern Intelligence rules
     # against safe observation bundles supplied in options.vpi_cases (CLI) or
     # already present in ScanContext.shared. No network requests by VPI rules.
@@ -387,6 +387,21 @@ async def m_appmap(ctx: ScanContext) -> None:
     ctx.shared["application_map"] = inventory
 
 
+async def m_attack_paths(ctx: ScanContext) -> None:
+    """Compose recorded findings into ranked attack-path hypotheses (no requests)."""
+    from .paths.engine import build
+
+    result = build(ctx)
+    ctx.shared["attack_paths"] = result
+    counts = result["counts"]
+    if not counts["eligible_findings"]:
+        ctx.mark("PATH-CHAIN-001", "not_applicable", "no confirmed or potential findings to compose")
+        return
+    detail = (f"{counts['paths']} path(s) from {counts['eligible_findings']} eligible finding(s); "
+              f"{counts['confirmed']} confirmed-link and {counts['potential']} potential-link path(s)")
+    ctx.mark("PATH-CHAIN-001", "executed", detail, counts["paths"])
+
+
 async def m_nuclei(ctx: ScanContext) -> None:
     await nuclei_adapter.run(ctx)
 
@@ -415,6 +430,7 @@ MODULES: dict[str, Module] = {
     "appmap": Module("appmap", m_appmap, depends_on=["crawl"], optional_deps=["js", "api", "api_authz", "wordpress", "source"]),
     "artifacts": Module("artifacts", m_artifacts, optional_deps=["services", "source"]),
     "nuclei": Module("nuclei", m_nuclei, optional_deps=["http"]),
+    "attack_paths": Module("attack_paths", m_attack_paths, depends_on=["appmap"]),
     "edge_research": Module("edge_research", m_edge_research),
     "vpi": Module("vpi", m_vpi, optional_deps=["api_authz", "appmap"]),
 }

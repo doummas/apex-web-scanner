@@ -65,3 +65,14 @@ Total test count: 633 passed + 7 skipped = 640 collected tests (post-fix full ru
 
 - Browser exploration, PostgreSQL, HTTP/2, real third-party targets, plugin isolation, worker crash recovery, multi-process scans.
 - The 633 passing tests exercise the test suite's own scope; they do not replace the incomplete line-by-line audit of all 517 first-party files (471 files `NOT_STARTED` in `APEX_CODE_AUDIT_INVENTORY.md`).
+
+## 6. Attack-path engine run (observed)
+
+| Run | Summary output (observed) | Wall time | Exit code |
+|---|---|---:|---|
+| full suite after attack-path work | `644 passed, 7 skipped, 13 warnings` | 503.18 s | 0 (`EXIT:0`) |
+| `tests/test_attack_paths.py tests/test_core.py` | 36 passed | 1.84 s | 0 |
+
+- Added `tests/test_attack_paths.py` (11 tests): empty input, same-host chaining, weakest-state inheritance, all-confirmed paths, host separation, exclusion of informational/research/rejected findings, determinism, context store integration, module marking, profile wiring, and persistence of `attack_paths` in scan state.
+- Registered `PATH-CHAIN-001` (PASSIVE) and the scan-as-code `attack_paths` module metadata.
+- The engine sends no requests; paths are compositions of CONFIRMED/POTENTIAL findings only. Interactive validation, exploitation and reporting renderers are not implemented.

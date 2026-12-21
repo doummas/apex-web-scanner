@@ -27,4 +27,4 @@ Status values: FIXED_AND_VERIFIED (code fixed, regression test passed), OPEN (no
 
 ## Open limitations not tracked as bugs (features not implemented)
 
-Attack-path engine, business-logic state machine, public/remote OAST, OAST-based XXE and blind SQLi, browser execution confirmation of XSS, per-category scheduler explanations, plugin example/containment, HTTP/2/3. Each is described in the corresponding mandatory document with status NOT implemented.
+Attack-path engine now has a deterministic, non-validating composition over recorded findings (see docs/APEX_ATTACK_PATHS.md); interactive validation, business-logic state machine, public/remote OAST, OAST-based XXE and blind SQLi, browser execution confirmation of XSS, per-category scheduler explanations, plugin example/containment and HTTP/2/3 remain NOT implemented.
