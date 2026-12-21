@@ -72,7 +72,7 @@ Created/updated: `APEX_2_INITIAL_AUDIT.md`, `APEX_2_ARCHITECTURE.md`, `APEX_APPL
 | XSS execution confirmation | NOT IMPLEMENTED (reflection context only) |
 | Public/remote OAST with DNS delegation | NOT IMPLEMENTED (local loopback provider only) |
 | HTTP/2, HTTP/3 | NOT IMPLEMENTED (HTTP/1.1 tested) |
-| Attack-path engine | NOT IMPLEMENTED |
+| Attack-path engine | Partial (composed, non-validating) |
 | Business-logic state machine | NOT IMPLEMENTED |
 | Scheduler with per-category explanations | NOT IMPLEMENTED |
 | Plugin example and containment | NOT IMPLEMENTED (plugins are unsandboxed Python) |

@@ -18,6 +18,7 @@ apex/
     baseline.py, findings.py  baseline response model, Finding/Evidence, redaction, quality gates
     graph.py, risk.py         finding relationships and risk aggregation
   oast/                       NEW: models, event_store, callback_server, correlation, provider
+  paths/                      NEW: deterministic attack-path composition over recorded findings
   web/
     crawler.py, urlutil.py    crawling, URL normalisation, parameter discovery
     insertions.py             NEW: normalized insertion points and request templates
@@ -59,7 +60,7 @@ apex/
 | Open redirect, CORS, exposure detection | Implemented, tested | upgraded in `checks.py`; redirect chain + final destination |
 | Application intelligence / RTIG | Existing, tested | `appmap.py` graph, provenance; insertion-point summary added |
 | Planning and cost model | Existing, partial | enforcement by live types; no per-category scheduling explanations |
-| Attack-path engine | NOT implemented | no attack-path graph/chain planner beyond existing finding graph and appmap hypotheses |
+| Attack-path engine | Partial | `apex/paths` composes declared finding-rule chains into ranked paths; no interactive validation, exploitation or UI rendering |
 | Business-logic state machine | NOT implemented | no workflow inference or invariant replay |
 | Browser exploration | NOT implemented / unavailable | Playwright not installed; route-handler checks exist but unverified; no egress proxy |
 | HTTP/2, HTTP/3 | NOT implemented | HTTP/1.1 only |
