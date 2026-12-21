@@ -66,7 +66,7 @@ def checkpoint(engine: Engine, ctx: ScanContext) -> None:
             persist_source_map(c, ctx.shared["source_intelligence"], sid)
         if ctx.budget is not None:
             ctx.shared["resource_budget"] = ctx.budget.snapshot()
-        light = {k: v for k, v in ctx.shared.items() if k in ("pages", "discovered_pages", "crawl", "crawl_failures", "sitemap_refs", "endpoints", "scripts", "js_endpoints", "robots_disallow", "dns", "api_inventory", "api_documents", "tls", "open_ports", "tech", "authorization_observations", "application_map", "resource_budget", "vpi")}
+        light = {k: v for k, v in ctx.shared.items() if k in ("pages", "discovered_pages", "crawl", "crawl_failures", "sitemap_refs", "endpoints", "scripts", "js_endpoints", "robots_disallow", "dns", "api_inventory", "api_documents", "tls", "open_ports", "tech", "authorization_observations", "application_map", "resource_budget", "vpi", "insertion_points", "insertion_points_summary", "oast_availability")}
         if ctx.shared.get("source_intelligence"):
             si = ctx.shared["source_intelligence"]
             light["source_intelligence_summary"] = {
@@ -103,7 +103,8 @@ def load_scan(engine: Engine, scan_id: str) -> dict | None:
                 f["latest_review"] = rev
         d["reviews"] = list(latest_reviews.values())
         ev = c.execute(text("SELECT test_id,status,detail,findings,at FROM test_results WHERE scan_id=:i"), {"i": scan_id}).mappings().all()
-        d["test_runs"] = [dict(r) for r in ev]
+        from .core.registry import outcome_for_status as _outcome
+        d["test_runs"] = [{**dict(r), "outcome": _outcome(r["status"], findings=r["findings"])} for r in ev]
         gr = {"nodes": [], "edges": []}
         for r in c.execute(text("SELECT * FROM assets WHERE scan_id=:i"), {"i": scan_id}).mappings():
             extra = json.loads(r["attrs_json"])

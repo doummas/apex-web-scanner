@@ -156,18 +156,23 @@ async def m_crawl(ctx: ScanContext) -> None:
     # planner is deliberately not allowed to suppress its own discovery inputs.
     ctx.shared["plan_enforcement"] = True
     ctx.shared["crawl_result"] = result
+    # Normalise the discovered endpoints into the shared insertion-point model.
+    from .web.insertions import count_points, discover_points
+    points = discover_points(ctx.shared.get("endpoints") or [])
+    ctx.shared["insertion_points"] = [p.to_dict() for p in points]
+    ctx.shared["insertion_points_summary"] = {**count_points(points), "total": len(points)}
 
 
 async def m_web_checks(ctx: ScanContext) -> None:
     base = ctx.target
     eps = ctx.shared.get("endpoints", [])
-    await checks.check_https_redirect(ctx, base)
-    await checks.check_methods(ctx, base)
-    await checks.check_cors(ctx, base)
-    await checks.check_exposure(ctx, base)
-    await checks.check_reflection(ctx, eps)
-    await checks.check_sqli_indicator(ctx, eps)
-    await checks.check_open_redirect(ctx, eps)
+    await ctx.guarded("WEB-HTTPS-001", checks.check_https_redirect, ctx, base)
+    await ctx.guarded("WEB-METH-001", checks.check_methods, ctx, base)
+    await ctx.guarded("WEB-CORS-001", checks.check_cors, ctx, base)
+    await ctx.guarded("WEB-EXPOSE-001", checks.check_exposure, ctx, base)
+    await ctx.guarded("WEB-XSS-001", checks.check_reflection, ctx, eps)
+    await ctx.guarded("WEB-SQLI-001", checks.check_sqli_indicator, ctx, eps)
+    await ctx.guarded("WEB-REDIR-001", checks.check_open_redirect, ctx, eps)
 
 
 async def m_browser(ctx: ScanContext) -> None:
@@ -378,6 +383,7 @@ async def m_appmap(ctx: ScanContext) -> None:
     """Build the integrated inventory and graphs from recorded observations."""
     inventory = appmap.build(ctx)
     inventory["plan"] = planning.build(ctx, inventory)
+    inventory["insertion_points_summary"] = ctx.shared.get("insertion_points_summary") or {}
     ctx.shared["application_map"] = inventory
 
 
@@ -474,6 +480,16 @@ async def run_scan(target: str, scope: Scope, profile: str = "web", options: dic
                           max_body=int(options.get("max_response_size", 512_000)), budget=budget)
     ctx = ScanContext(scan_id=scan_id, target=target, scope=scope, client=client,
                       options=options, engine=engine, budget=budget)
+    oast_provider = None
+    oast_cfg = options.get("oast")
+    if oast_cfg:
+        from .oast import LocalOASTProvider
+        cfg = oast_cfg if isinstance(oast_cfg, dict) else {}
+        if cfg.get("mode", "local") == "local":
+            oast_provider = LocalOASTProvider(
+                ttl=float(cfg.get("ttl", 300)), retention=float(cfg.get("retention", 600)))
+            ctx.oast = oast_provider
+            ctx.shared["oast_availability"] = oast_provider.availability()
     if resume:
         prev = store.load_scan(engine, scan_id)
         ctx.graph = AssetGraph.from_json(prev["graph"])
@@ -524,6 +540,8 @@ async def run_scan(target: str, scope: Scope, profile: str = "web", options: dic
         poller.cancel()
         if watchdog is not None:
             watchdog.cancel()
+        if oast_provider is not None:
+            oast_provider.stop()
         ACTIVE_RUNNING.pop(scan_id, None)
         ACTIVE_CLIENTS.pop(scan_id, None)
         await client.aclose()

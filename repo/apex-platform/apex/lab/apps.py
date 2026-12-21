@@ -1,7 +1,7 @@
 """Local security laboratory: intentionally vulnerable and clean comparison apps.
 All content is synthetic. Servers bind to 127.0.0.1 only."""
 from __future__ import annotations
-import base64, html, json, posixpath, re, threading
+import base64, html, json, posixpath, re, secrets, threading, time
 import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
@@ -94,6 +94,7 @@ class Handler(BaseHTTPRequestHandler):
                     b"<a href='/search?q=test'>search</a> <a href='/item?id=1'>item</a> <a href='/redir?url=/'>go</a>"
                     b"<a href='/lookup?u=1&dn=a&name=b'>lookup</a> <a href='/greet?name=x'>greet</a> <a href='/file?name=readme.txt'>file</a> <a href='/merge?a=1'>merge</a>"
                     b"<a href='/profile'>profile</a> <a href='/reset'>reset</a> <a href='/comments'>comments</a> <a href='/upload'>upload</a> <a href='/dom'>dom</a> <a href='/fetch?url=http://example.invalid/'>fetch</a> <a href='/ping?host=127.0.0.1'>ping</a>"
+                    b"<a href='/product?id=1'>product</a> <a href='/delay?id=1'>delay</a>"
                     b"<form action='/search' method='get'><input name='q'></form></body></html>")
             status = 200
         elif u.path == "/search" and not wp:
@@ -105,11 +106,27 @@ class Handler(BaseHTTPRequestHandler):
                 status, body = 500, b"<pre>You have an error in your SQL syntax; check the manual near ''' at line 1</pre>"
             else:
                 status, body = 200, f"<html><body>Item {html.escape(iv)}</body></html>".encode()
+        elif u.path == "/product" and not wp:
+            iv = q.get("id", "1")
+            if vuln and re.search(r"'\s*AND\s*'1'\s*=\s*'2", iv):
+                status, body = 200, b"<html><body>Product not found</body></html>"
+            elif vuln and re.search(r"'\s*AND\s*'1'\s*=\s*'1", iv):
+                status, body = 200, f"<html><body>Product {html.escape(iv.split(chr(39))[0])}</body></html>".encode()
+            else:
+                status, body = 200, f"<html><body>Product {html.escape(iv)}</body></html>".encode()
+        elif u.path == "/delay" and not wp:
+            iv = q.get("id", "1")
+            if vuln:
+                m = re.search(r"SLEEP\((\d+(?:\.\d+)?)\)", iv)
+                if m:
+                    time.sleep(min(float(m.group(1)), 1.0))
+            status, body = 200, f"<html><body>Item {html.escape(iv.split(chr(39))[0])}</body></html>".encode()
         elif u.path == "/redir" and not wp:
             target = q.get("url", "/")
             if not vuln:
                 target = re.sub(r"[\r\n]", "", target)      # clean app strips line breaks
-            if vuln or (target.startswith("/") and not target.startswith("//")):
+            safe_relative = (target.startswith("/") and not target.startswith("//") and "\\" not in target)
+            if vuln or safe_relative:
                 status, body, extra = 302, b"", {"Location": target}
             else:
                 status, body = 400, b"bad target"
@@ -233,6 +250,18 @@ class Handler(BaseHTTPRequestHandler):
                 return R(200, "text/html", "<html><body><div id=o></div><script>document.getElementById('o').innerHTML = location.hash.slice(1);\nwindow.addEventListener('message', function(e){ eval(e.data); });var ws = new WebSocket('/ws');</script></body></html>")
             return R(200, "text/html", "<html><body><script>window.addEventListener('message', function(e){ if (e.origin !== 'https://app.lab.invalid') return; });var ws = new WebSocket('/ws');</script></body></html>")
         if p == "/fetch":
+            if vuln:
+                target = q.get("url", "")
+                # Synthetic SSRF emulation for the loopback lab only: fetch an
+                # explicitly loopback callback URL so OAST correlation can be
+                # exercised locally. No other address is ever contacted.
+                if re.match(r"^http://(127\.0\.0\.1|localhost)(:\d+)?/", target):
+                    try:
+                        from urllib.request import urlopen
+                        with urlopen(target, timeout=2) as resp:
+                            resp.read(1024)
+                    except Exception:
+                        pass
             return R(200, "text/html", "<html><body>fetched</body></html>")
         if p == "/ws":
             if self.headers.get("Upgrade", "").lower() == "websocket":
@@ -244,16 +273,44 @@ class Handler(BaseHTTPRequestHandler):
             return R(200, "application/json", json.dumps(OIDC_BAD if vuln else OIDC_GOOD))
         if p == "/saml/metadata.xml" and vuln:
             return R(200, "application/xml", SAML_BAD)
+        if p == "/login" and self.command == "GET" and self.kind in ("vuln", "clean"):
+            m = re.search(r"sessionid=user-([a-z]+)", self.headers.get("Cookie", ""))
+            if m:
+                return R(200, "text/html", f"<html><body>Signed in as {m.group(1)} <a href='/logout'>Logout</a></body></html>")
+            tok = secrets.token_hex(8)
+            page = ("<html><body><form method='post' action='/login'>"
+                    f"<input type='hidden' name='csrf_token' value='{tok}'>"
+                    "<input name='username'><input name='password' type='password'></form></body></html>")
+            return R(200, "text/html", page, {"Set-Cookie": f"csrf={tok}; Path=/; HttpOnly; SameSite=Lax"})
+        if p == "/login" and self.command == "POST" and self.kind in ("vuln", "clean"):
+            form = {a: b[0] for a, b in parse_qs(body_in.decode()).items()}
+            cookies = dict(x.split("=", 1) for x in self.headers.get("Cookie", "").split("; ") if "=" in x)
+            creds = {"alice": "pw-alice", "bob": "pw-bob"}
+            user = form.get("username", "")
+            csrf_ok = bool(form.get("csrf_token")) and form.get("csrf_token") == cookies.get("csrf")
+            if user in creds and form.get("password") == creds[user] and csrf_ok:
+                return R(302, "text/html", "", {"Location": "/account",
+                                                  "Set-Cookie": f"sessionid=user-{user}; Path=/; HttpOnly; SameSite=Lax"})
+            return R(200, "text/html", "<html><body>Login failed: invalid credentials</body></html>")
+        if p == "/account" and self.kind in ("vuln", "clean"):
+            m = re.search(r"sessionid=user-([a-z]+)", self.headers.get("Cookie", ""))
+            if m:
+                return R(200, "text/html", f"<html><body>Signed in as {m.group(1)} <a href='/logout'>Logout</a></body></html>")
+            return R(302, "text/html", "", {"Location": "/login"})
+        if p == "/whoami":
+            m = re.search(r"sessionid=user-([a-z]+)", self.headers.get("Cookie", "")) if self.kind in ("vuln", "clean") else None
+            if m:
+                return R(200, "text/plain", f"user:{m.group(1)}")
+            return R(401, "text/plain", "not authenticated")
         if p == "/api/v1/me":
-            auth = self.headers.get("Authorization", "")
-            who = {"Bearer tok-a": "a", "Bearer tok-b": "b", "Bearer tok-admin": "admin"}.get(auth)
+            who = self._who()
             if not who:
                 return R(401, "application/json", '{"error":"auth"}')
             return R(200, "application/json", json.dumps({"id": who, "name": "User " + who, "password_hash": "synthetic-not-a-real-hash", "email": who + "@example.invalid"}))
         if p.startswith("/api/v1/orders/"):
             oid = p.rsplit("/", 1)[1]
             owner = {"100": "a", "200": "b"}.get(oid)
-            who = {"Bearer tok-a": "a", "Bearer tok-b": "b", "Bearer tok-admin": "admin"}.get(self.headers.get("Authorization", ""))
+            who = self._who()
             if not who:
                 return R(401, "application/json", '{"error":"auth"}')
             if owner is None:
@@ -262,11 +319,20 @@ class Handler(BaseHTTPRequestHandler):
                 return R(200, "application/json", json.dumps({"id": oid, "owner": owner}))
             return R(403, "application/json", '{"error":"forbidden"}')
         if p == "/api/v1/admin/stats":
-            who = {"Bearer tok-a": "a", "Bearer tok-b": "b", "Bearer tok-admin": "admin"}.get(self.headers.get("Authorization", ""))
+            who = self._who()
             if vuln and who or (who == "admin"):
                 return R(200, "application/json", '{"users": 3}')
             return R(401 if not who else 403, "application/json", '{"error":"denied"}')
         return None
+
+    def _who(self) -> str | None:
+        who = {"Bearer tok-a": "a", "Bearer tok-b": "b", "Bearer tok-admin": "admin"}.get(
+            self.headers.get("Authorization", ""))
+        if not who and self.kind in ("vuln", "clean"):
+            m = re.search(r"sessionid=user-([a-z]+)", self.headers.get("Cookie", ""))
+            if m:
+                who = {"alice": "a", "bob": "b", "admin": "admin"}.get(m.group(1))
+        return who
 
     def _deep(self, u, q):
         """Synthetic deep-discovery fixture with recursive sitemaps and edge cases."""

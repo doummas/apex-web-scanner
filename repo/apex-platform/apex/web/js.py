@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urljoin, urlsplit
 from ..core.context import ScanContext
+from ..core.client import TargetThrottled
 from ..core.findings import Finding, Evidence, Severity, State, Confidence
 
 ENDPOINT_RE = re.compile(r"""["'`](/(?:api|v\d|graphql|rest|rpc|auth|oauth)[A-Za-z0-9_\-./{}:?=&]*)["'`]""")
@@ -45,7 +46,12 @@ async def run(ctx: ScanContext, scripts: list[str], limit: int = 15) -> dict:
     ran = {k: [0, 0] for k in ("WEB-JS-001", "WEB-JS-002", "WEB-JS-003")}
     allowed = {k: ctx.test_allowed(k) for k in ran}
     for su in scripts[:limit]:
-        r = await ctx.client.get(su)
+        try:
+            r = await ctx.client.get(su)
+        except TargetThrottled as e:
+            # The remaining script analysis is incomplete, never clean.
+            ctx.note_throttle(str(e))
+            break
         if r.status != 200:
             continue
         summary["scripts"] += 1
